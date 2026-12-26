@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#06080e" />
+  <meta name="description" content="Advanced C# Features" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+  <title>Advanced C# Features — .NET Interview Prep</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="../../index.html">
+        <span class="brand-logo-icon" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">.NET Interview Prep</span>
+          <span class="brand-tagline">C# · ASP.NET · EF Core</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link active" href="../../tracks/advanced-c-features/index.html" title="Advanced C# Features">T1</a></li><li><a class="nav-link" href="../../tracks/asp-net-core-essentials/index.html" title="ASP.NET Core Essentials">T2</a></li><li><a class="nav-link" href="../../tracks/c-oops-concepts/index.html" title="C# &amp; OOPS Concepts">T3</a></li><li><a class="nav-link" href="../../tracks/entity-framework-core-linq/index.html" title="Entity Framework Core &amp; LINQ">T4</a></li><li><a class="nav-link" href="../../tracks/overview/index.html" title="Overview">T5</a></li>
+          <li><a class="nav-link" href="../../guide.html">Guide</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger-btn" type="button" data-open-search aria-label="Search notes">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="search-label">Search</span>
+          <kbd class="search-kbd">Ctrl K</kbd>
+        </button>
+        <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden></div>
+  <nav id="mobile-nav-panel" class="mobile-nav-panel" hidden>
+    <div class="mobile-nav-header">
+      <span>Navigate</span>
+      <button id="mobile-nav-close" class="mobile-nav-close" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a class="mobile-nav-link" href="../../index.html">Home</a></li>
+      <li><a class="mobile-nav-link active" href="../../tracks/advanced-c-features/index.html">Advanced C# Features</a></li><li><a class="mobile-nav-link" href="../../tracks/asp-net-core-essentials/index.html">ASP.NET Core Essentials</a></li><li><a class="mobile-nav-link" href="../../tracks/c-oops-concepts/index.html">C# &amp; OOPS Concepts</a></li><li><a class="mobile-nav-link" href="../../tracks/entity-framework-core-linq/index.html">Entity Framework Core &amp; LINQ</a></li><li><a class="mobile-nav-link" href="../../tracks/overview/index.html">Overview</a></li>
+      <li><a class="mobile-nav-link" href="../../guide.html">Guide</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <p class="breadcrumb-nav"><a href="../../index.html">Home</a> / <a href="../../tracks/advanced-c-features/index.html">Advanced C# Features</a> / <span>Advanced C# Features</span></p>
+        <article class="prose"><h1 id="advanced-c-features">Advanced C# Features</h1>
+<h3 id="table-of-contents">Table of Contents</h3>
+<div class="table-wrap"><table><thead><tr><th>No.</th><th>Questions</th></tr></thead><tbody>
+<tr><td>1</td><td><a href="#generics--constraints">Generics &amp; Constraints</a></td></tr>
+<tr><td>2</td><td><a href="#linq-deep-dive">LINQ Deep Dive</a></td></tr>
+<tr><td>3</td><td><a href="#expression-trees">Expression Trees</a></td></tr>
+<tr><td>4</td><td><a href="#reflection--attributes">Reflection &amp; Attributes</a></td></tr>
+<tr><td>5</td><td><a href="#records--init-only-properties">Records &amp; Init-only Properties</a></td></tr>
+<tr><td>6</td><td><a href="#pattern-matching">Pattern Matching</a></td></tr>
+<tr><td>7</td><td><a href="#nullable-reference-types">Nullable Reference Types</a></td></tr>
+<tr><td>8</td><td><a href="#asyncawait--task-parallel-library">Async/Await &amp; Task Parallel Library</a></td></tr>
+</tbody></table></div>
+<hr />
+<h3 id="generics-constraints">Generics &amp; Constraints</h3>
+<p>Generics allow you to write type-safe code that works with multiple data types.</p>
+<h4 id="benefits">Benefits</h4>
+<ul>
+<li>Type safety at compile time</li>
+<li>Code reusability</li>
+<li>Better performance (no boxing/unboxing)</li>
+<li>Eliminates casting</li>
+</ul>
+<h4 id="generic-constraints">Generic Constraints</h4>
+<ul>
+<li><strong>where T : struct</strong> - Value type constraint</li>
+<li><strong>where T : class</strong> - Reference type constraint</li>
+<li><strong>where T : new()</strong> - Must have parameterless constructor</li>
+<li><strong>where T : BaseClass</strong> - Must inherit from BaseClass</li>
+<li><strong>where T : IInterface</strong> - Must implement IInterface</li>
+<li><strong>where T : U</strong> - T must derive from U</li>
+</ul>
+<h4 id="example">Example</h4>
+<pre><code>public class Repository&lt;T&gt; where T : class, new() {
+    public T Create() {
+        return new T();
+    }
+}
+
+public class GenericList&lt;T&gt; where T : IComparable&lt;T&gt; {
+    public T FindMax(T a, T b) {
+        return a.CompareTo(b) &gt; 0 ? a : b;
+    }
+}</code></pre>
+<p><strong><a href="#table-of-contents">⬆ Back to Top</a></strong></p>
+<hr />
+<h3 id="linq-deep-dive">LINQ Deep Dive</h3>
+<p>Language Integrated Query - powerful querying capabilities directly in C#.</p>
+<h4 id="linq-methods">LINQ Methods</h4>
+<h5 id="filtering">Filtering</h5>
+<ul>
+<li><strong>Where</strong> - Filters elements</li>
+<li><strong>OfType</strong> - Filters by type</li>
+</ul>
+<h5 id="projection">Projection</h5>
+<ul>
+<li><strong>Select</strong> - Projects each element</li>
+<li><strong>SelectMany</strong> - Flattens nested collections</li>
+</ul>
+<h5 id="ordering">Ordering</h5>
+<ul>
+<li><strong>OrderBy</strong> / <strong>OrderByDescending</strong></li>
+<li><strong>ThenBy</strong> / <strong>ThenByDescending</strong></li>
+</ul>
+<h5 id="grouping">Grouping</h5>
+<ul>
+<li><strong>GroupBy</strong> - Groups elements by key</li>
+<li><strong>ToLookup</strong> - Creates lookup dictionary</li>
+</ul>
+<h5 id="aggregation">Aggregation</h5>
+<ul>
+<li><strong>Count</strong> / <strong>Sum</strong> / <strong>Average</strong> / <strong>Min</strong> / <strong>Max</strong></li>
+<li><strong>Aggregate</strong> - Custom aggregation</li>
+</ul>
+<h5 id="set-operations">Set Operations</h5>
+<ul>
+<li><strong>Distinct</strong> - Remove duplicates</li>
+<li><strong>Union</strong> / <strong>Intersect</strong> / <strong>Except</strong></li>
+</ul>
+<h5 id="element-operations">Element Operations</h5>
+<ul>
+<li><strong>First</strong> / <strong>FirstOrDefault</strong></li>
+<li><strong>Single</strong> / <strong>SingleOrDefault</strong></li>
+<li><strong>Last</strong> / <strong>LastOrDefault</strong></li>
+<li><strong>ElementAt</strong> / <strong>ElementAtOrDefault</strong></li>
+</ul>
+<h5 id="quantifiers">Quantifiers</h5>
+<ul>
+<li><strong>Any</strong> - At least one matches</li>
+<li><strong>All</strong> - All match</li>
+<li><strong>Contains</strong> - Collection contains element</li>
+</ul>
+<h4 id="example">Example</h4>
+<pre><code>var result = students
+    .Where(s =&gt; s.Age &gt; 18)
+    .OrderBy(s =&gt; s.Name)
+    .GroupBy(s =&gt; s.Department)
+    .Select(g =&gt; new {
+        Department = g.Key,
+        Count = g.Count(),
+        AverageAge = g.Average(s =&gt; s.Age)
+    });</code></pre>
+<h4 id="query-syntax-vs-method-syntax">Query Syntax vs Method Syntax</h4>
+<pre><code>// Query syntax
+var query1 = from s in students
+             where s.Age &gt; 18
+             select s.Name;
+
+// Method syntax
+var query2 = students
+    .Where(s =&gt; s.Age &gt; 18)
+    .Select(s =&gt; s.Name);</code></pre>
+<p><strong><a href="#table-of-contents">⬆ Back to Top</a></strong></p>
+<hr />
+<h3 id="expression-trees">Expression Trees</h3>
+<p>Expression trees represent code as data structures (tree form).</p>
+<h4 id="purpose">Purpose</h4>
+<ul>
+<li>LINQ providers (EF Core, LINQ to SQL)</li>
+<li>Dynamic query generation</li>
+<li>Code analysis</li>
+<li>Runtime code modification</li>
+</ul>
+<h4 id="creating-expression-trees">Creating Expression Trees</h4>
+<pre><code>// Lambda expression
+Expression&lt;Func&lt;int, bool&gt;&gt; expr = x =&gt; x &gt; 5;
+
+// Manually building
+ParameterExpression param = Expression.Parameter(typeof(int), &quot;x&quot;);
+ConstantExpression constant = Expression.Constant(5);
+BinaryExpression comparison = Expression.GreaterThan(param, constant);
+Expression&lt;Func&lt;int, bool&gt;&gt; lambda = Expression.Lambda&lt;Func&lt;int, bool&gt;&gt;(comparison, param);</code></pre>
+<h4 id="compiling-and-executing">Compiling and Executing</h4>
+<pre><code>Expression&lt;Func&lt;int, int&gt;&gt; expr = x =&gt; x * 2;
+Func&lt;int, int&gt; compiled = expr.Compile();
+int result = compiled(5); // 10</code></pre>
+<h4 id="use-cases">Use Cases</h4>
+<ul>
+<li>Building dynamic queries</li>
+<li>ORM query translation</li>
+<li>Expression visitors for manipulation</li>
+<li>Code generation at runtime</li>
+</ul>
+<p><strong><a href="#table-of-contents">⬆ Back to Top</a></strong></p>
+<hr />
+<h3 id="reflection-attributes">Reflection &amp; Attributes</h3>
+<p>Reflection allows inspecting and manipulating types, methods, and properties at runtime.</p>
+<h4 id="reflection">Reflection</h4>
+<h5 id="getting-type-information">Getting Type Information</h5>
+<pre><code>Type type = typeof(MyClass);
+// or
+Type type = obj.GetType();
+
+// Get properties
+PropertyInfo[] properties = type.GetProperties();
+
+// Get methods
+MethodInfo[] methods = type.GetMethods();
+
+// Get attributes
+var attrs = type.GetCustomAttributes(typeof(MyAttribute), false);</code></pre>
+<h5 id="creating-instances">Creating Instances</h5>
+<pre><code>// Create instance
+object obj = Activator.CreateInstance(type);
+
+// Invoke method
+MethodInfo method = type.GetMethod(&quot;MyMethod&quot;);
+method.Invoke(obj, new object[] { param1, param2 });
+
+// Set property
+PropertyInfo prop = type.GetProperty(&quot;Name&quot;);
+prop.SetValue(obj, &quot;John&quot;);</code></pre>
+<h4 id="attributes">Attributes</h4>
+<h5 id="built-in-attributes">Built-in Attributes</h5>
+<ul>
+<li><strong>[Obsolete]</strong> - Mark as deprecated</li>
+<li><strong>[Serializable]</strong> - Enable serialization</li>
+<li><strong>[DllImport]</strong> - Import unmanaged code</li>
+<li><strong>[Conditional]</strong> - Conditional compilation</li>
+</ul>
+<h5 id="custom-attributes">Custom Attributes</h5>
+<pre><code>[AttributeUsage(AttributeTargets.Class | AttributeTargets.Method)]
+public class MyCustomAttribute : Attribute {
+    public string Description { get; set; }
+    
+    public MyCustomAttribute(string description) {
+        Description = description;
+    }
+}
+
+// Usage
+[MyCustom(&quot;This is a test class&quot;)]
+public class TestClass {
+    [MyCustom(&quot;This is a test method&quot;)]
+    public void TestMethod() { }
+}</code></pre>
+<h4 id="use-cases">Use Cases</h4>
+<ul>
+<li>Dependency injection containers</li>
+<li>Serialization/deserialization</li>
+<li>ORM mapping</li>
+<li>Plugin architectures</li>
+<li>Unit testing frameworks</li>
+</ul>
+<p><strong><a href="#table-of-contents">⬆ Back to Top</a></strong></p>
+<hr />
+<h3 id="records-init-only-properties">Records &amp; Init-only Properties</h3>
+<p>Modern C# features for immutable data structures.</p>
+<h4 id="records-c-9-0">Records (C# 9.0+)</h4>
+<p>Reference types with value-based equality.</p>
+<h5 id="record-declaration">Record Declaration</h5>
+<pre><code>// Positional record
+public record Person(string FirstName, string LastName, int Age);
+
+// Traditional property syntax
+public record Person {
+    public string FirstName { get; init; }
+    public string LastName { get; init; }
+    public int Age { get; init; }
+}</code></pre>
+<h5 id="benefits">Benefits</h5>
+<ul>
+<li>Immutable by default</li>
+<li>Value-based equality</li>
+<li>Built-in ToString()</li>
+<li>Deconstruction support</li>
+<li>with-expressions for non-destructive mutation</li>
+</ul>
+<h5 id="with-expression">with-expression</h5>
+<pre><code>var person1 = new Person(&quot;John&quot;, &quot;Doe&quot;, 30);
+var person2 = person1 with { Age = 31 };
+// person1 unchanged, person2 is new instance with Age = 31</code></pre>
+<h4 id="init-only-properties-c-9-0">Init-only Properties (C# 9.0+)</h4>
+<p>Properties that can only be set during object initialization.</p>
+<pre><code>public class Person {
+    public string Name { get; init; }
+    public int Age { get; init; }
+}
+
+// Valid
+var person = new Person { Name = &quot;John&quot;, Age = 30 };
+
+// Invalid - compile error
+person.Name = &quot;Jane&quot;;</code></pre>
+<h4 id="record-structs-c-10-0">Record Structs (C# 10.0+)</h4>
+<pre><code>public record struct Point(int X, int Y);</code></pre>
+<h4 id="comparison">Comparison</h4>
+<h5 id="record-vs-class">Record vs Class</h5>
+<ul>
+<li>Records: Value equality, immutable by default, concise syntax</li>
+<li>Classes: Reference equality, mutable by default, traditional OOP</li>
+</ul>
+<h5 id="init-vs-set">Init vs Set</h5>
+<ul>
+<li>Init: Only during initialization</li>
+<li>Set: Anytime after creation</li>
+</ul>
+<p><strong><a href="#table-of-contents">⬆ Back to Top</a></strong></p>
+<hr />
+<h3 id="pattern-matching">Pattern Matching</h3>
+<p>Powerful feature for testing values against patterns.</p>
+<h4 id="type-patterns">Type Patterns</h4>
+<pre><code>if (obj is string s) {
+    Console.WriteLine(s.Length);
+}</code></pre>
+<h4 id="switch-expression-c-8-0">Switch Expression (C# 8.0+)</h4>
+<pre><code>var result = shape switch {
+    Circle c =&gt; c.Radius * c.Radius * Math.PI,
+    Rectangle r =&gt; r.Width * r.Height,
+    Triangle t =&gt; 0.5 * t.Base * t.Height,
+    _ =&gt; 0
+};</code></pre>
+<h4 id="property-patterns">Property Patterns</h4>
+<pre><code>var discount = customer switch {
+    { Age: &gt;= 65 } =&gt; 0.20m,
+    { Age: &lt; 18 } =&gt; 0.10m,
+    { IsPremium: true } =&gt; 0.15m,
+    _ =&gt; 0
+};</code></pre>
+<h4 id="positional-patterns">Positional Patterns</h4>
+<pre><code>var point = (x: 10, y: 20);
+
+var quadrant = point switch {
+    (0, 0) =&gt; &quot;Origin&quot;,
+    (&gt; 0, &gt; 0) =&gt; &quot;Quadrant 1&quot;,
+    (&lt; 0, &gt; 0) =&gt; &quot;Quadrant 2&quot;,
+    (&lt; 0, &lt; 0) =&gt; &quot;Quadrant 3&quot;,
+    (&gt; 0, &lt; 0) =&gt; &quot;Quadrant 4&quot;,
+    _ =&gt; &quot;On axis&quot;
+};</code></pre>
+<h4 id="relational-patterns-c-9-0">Relational Patterns (C# 9.0+)</h4>
+<pre><code>var category = temperature switch {
+    &lt; 0 =&gt; &quot;Freezing&quot;,
+    &gt;= 0 and &lt; 10 =&gt; &quot;Cold&quot;,
+    &gt;= 10 and &lt; 20 =&gt; &quot;Cool&quot;,
+    &gt;= 20 and &lt; 30 =&gt; &quot;Warm&quot;,
+    &gt;= 30 =&gt; &quot;Hot&quot;
+};</code></pre>
+<h4 id="logical-patterns">Logical Patterns</h4>
+<pre><code>var result = value switch {
+    &gt; 0 and &lt; 10 =&gt; &quot;Single digit positive&quot;,
+    &gt; 0 or &lt; 0 =&gt; &quot;Non-zero&quot;,
+    not 0 =&gt; &quot;Not zero&quot;,
+    _ =&gt; &quot;Zero&quot;
+};</code></pre>
+<h4 id="list-patterns-c-11-0">List Patterns (C# 11.0+)</h4>
+<pre><code>var result = array switch {
+    [] =&gt; &quot;Empty&quot;,
+    [1] =&gt; &quot;Single element: 1&quot;,
+    [1, 2] =&gt; &quot;Two elements&quot;,
+    [1, ..] =&gt; &quot;Starts with 1&quot;,
+    [.., 9] =&gt; &quot;Ends with 9&quot;,
+    _ =&gt; &quot;Other&quot;
+};</code></pre>
+<p><strong><a href="#table-of-contents">⬆ Back to Top</a></strong></p>
+<hr />
+<h3 id="nullable-reference-types">Nullable Reference Types</h3>
+<p>Feature to help eliminate null reference exceptions (C# 8.0+).</p>
+<h4 id="enabling-nullable-context">Enabling Nullable Context</h4>
+<pre><code>// In .csproj
+&lt;Nullable&gt;enable&lt;/Nullable&gt;
+
+// Or in code
+#nullable enable</code></pre>
+<h4 id="non-nullable-vs-nullable">Non-nullable vs Nullable</h4>
+<pre><code>// Non-nullable (default)
+string name = &quot;John&quot;; // Must have value
+name = null; // Warning!
+
+// Nullable
+string? nullableName = null; // OK</code></pre>
+<h4 id="null-forgiving-operator">Null-forgiving Operator</h4>
+<pre><code>string? name = GetName();
+int length = name!.Length; // ! tells compiler it won't be null</code></pre>
+<h4 id="null-conditional-operators">Null-conditional Operators</h4>
+<pre><code>// ?. null-conditional operator
+int? length = name?.Length;
+
+// ?? null-coalescing operator
+string displayName = name ?? &quot;Unknown&quot;;
+
+// ??= null-coalescing assignment
+name ??= &quot;Default&quot;;</code></pre>
+<h4 id="nullable-attributes">Nullable Attributes</h4>
+<pre><code>public void ProcessName([NotNull] string? name) {
+    // name won't be null after this method
+}
+
+public bool TryGetValue([NotNullWhen(true)] out string? value) {
+    // value is not null when returns true
+}</code></pre>
+<h4 id="benefits">Benefits</h4>
+<ul>
+<li>Fewer null reference exceptions</li>
+<li>Better API design</li>
+<li>Clear intent</li>
+<li>Compile-time null safety</li>
+</ul>
+<h4 id="common-attributes">Common Attributes</h4>
+<ul>
+<li><strong>[NotNull]</strong> - Won't be null on exit</li>
+<li><strong>[MaybeNull]</strong> - May be null on exit</li>
+<li><strong>[NotNullWhen(bool)]</strong> - Not null when returns specific value</li>
+<li><strong>[AllowNull]</strong> - Allows null input</li>
+<li><strong>[DisallowNull]</strong> - Disallows null input</li>
+</ul>
+<p><strong><a href="#table-of-contents">⬆ Back to Top</a></strong></p>
+<hr />
+<h3 id="async-await-task-parallel-library">Async/Await &amp; Task Parallel Library</h3>
+<p>Asynchronous programming for non-blocking operations.</p>
+<h4 id="async-await-basics">Async/Await Basics</h4>
+<pre><code>public async Task&lt;string&gt; GetDataAsync() {
+    await Task.Delay(1000);
+    return &quot;Data&quot;;
+}
+
+public async Task ProcessAsync() {
+    string result = await GetDataAsync();
+    Console.WriteLine(result);
+}</code></pre>
+<h4 id="task-vs-task-t">Task vs Task&lt;T&gt;</h4>
+<ul>
+<li><strong>Task</strong> - Async operation with no return value</li>
+<li><strong>Task&lt;T&gt;</strong> - Async operation returning type T</li>
+</ul>
+<h4 id="configureawait">ConfigureAwait</h4>
+<pre><code>// Don't capture context (better performance for libraries)
+await SomeMethodAsync().ConfigureAwait(false);
+
+// Capture context (default, needed for UI apps)
+await SomeMethodAsync().ConfigureAwait(true);</code></pre>
+<h4 id="task-parallel-library-tpl">Task Parallel Library (TPL)</h4>
+<h5 id="parallel-for">Parallel.For</h5>
+<pre><code>Parallel.For(0, 100, i =&gt; {
+    ProcessItem(i);
+});</code></pre>
+<h5 id="parallel-foreach">Parallel.ForEach</h5>
+<pre><code>Parallel.ForEach(items, item =&gt; {
+    ProcessItem(item);
+});</code></pre>
+<h5 id="task-whenall">Task.WhenAll</h5>
+<pre><code>var task1 = DownloadAsync(&quot;url1&quot;);
+var task2 = DownloadAsync(&quot;url2&quot;);
+var task3 = DownloadAsync(&quot;url3&quot;);
+
+await Task.WhenAll(task1, task2, task3);</code></pre>
+<h5 id="task-whenany">Task.WhenAny</h5>
+<pre><code>var completedTask = await Task.WhenAny(task1, task2, task3);
+var result = await completedTask;</code></pre>
+<h4 id="cancellation">Cancellation</h4>
+<pre><code>public async Task ProcessAsync(CancellationToken cancellationToken) {
+    for (int i = 0; i &lt; 100; i++) {
+        cancellationToken.ThrowIfCancellationRequested();
+        await Task.Delay(100, cancellationToken);
+    }
+}
+
+// Usage
+var cts = new CancellationTokenSource();
+var task = ProcessAsync(cts.Token);
+cts.Cancel(); // Cancel the operation</code></pre>
+<h4 id="best-practices">Best Practices</h4>
+<ul>
+<li>Always use async all the way (avoid sync over async)</li>
+<li>Use ConfigureAwait(false) in library code</li>
+<li>Don't use async void (except event handlers)</li>
+<li>Always await or return Task</li>
+<li>Use CancellationToken for long operations</li>
+<li>Avoid Task.Result and Task.Wait() (can cause deadlocks)</li>
+</ul>
+<h4 id="common-mistakes">Common Mistakes</h4>
+<pre><code>// ❌ Bad - blocks thread
+var result = task.Result;
+
+// ✅ Good - non-blocking
+var result = await task;
+
+// ❌ Bad - async void
+public async void ProcessAsync() { }
+
+// ✅ Good - async Task
+public async Task ProcessAsync() { }</code></pre>
+<p><strong><a href="#table-of-contents">⬆ Back to Top</a></strong></p></article>
+        <div class="pager">
+          <span></span>
+          <a href="../asp-net-core-essentials-readme/index.html">ASP.NET Core Essentials →</a>
+        </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>.NET Interview Prep is a study series. Open a track, read the notes, then practice the questions aloud.</p></div>
+  </footer>
+  <div id="search-modal" class="search-modal-backdrop" aria-hidden="true">
+    <div class="search-modal-panel">
+      <div class="search-input-wrapper">
+        <input id="search-input" class="search-input" type="text" placeholder="Search notes, tracks, questions…" />
+        <kbd class="search-kbd" id="search-close-btn">ESC</kbd>
+      </div>
+      <div id="search-results" class="search-results-list"></div>
+    </div>
+  </div>
+  <script>window.SITE_SEARCH = [{"title":"Advanced C# Features","track":"Advanced C# Features","text":"# Advanced C# Features ### Table of Contents | No. | Questions | | --- | --------- | | 1 | [Generics & Constraints](#generics--constraints) | | 2 | [LINQ Deep Dive](#linq-deep-dive","url":"./index.html"},{"title":"ASP.NET Core Essentials","track":"ASP.NET Core Essentials","text":"# ASP.NET Core Essentials ### Table of Contents | No. | Questions | | --- | --------- | | 1 | [Role of Startup.cs - ConfigureServices vs Configure](#role-of-startupcs---configurese","url":"../asp-net-core-essentials-readme/index.html"},{"title":"C# & OOPS Concepts","track":"C# & OOPS Concepts","text":"# C# & OOPS Concepts ### Table of Contents | No. | Questions | | --- | --------- | | 1 | [IEnumerable vs IQueryable vs List - When to Use Each](#ienumerable-vs-iqueryable-vs-list--","url":"../c-oops-concepts-readme/index.html"},{"title":"Entity Framework Core & LINQ","track":"Entity Framework Core & LINQ","text":"# Entity Framework Core & LINQ ### Table of Contents | No. | Questions | | --- | --------- | | 1 | [Lazy Loading vs Eager Loading](#lazy-loading-vs-eager-loading) | | 2 | [EF Core ","url":"../entity-framework-core-linq-readme/index.html"},{"title":".NET Interview Prep (C#, ASP.NET Core)","track":"Overview","text":"# .NET Interview Prep (C#, ASP.NET Core) Welcome to the .NET Interview Questions repository. This guide covers C#, OOP in C#, ASP.NET Core, EF Core, and LINQ, with deeper Q&A track","url":"../readme/index.html"}];</script>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>

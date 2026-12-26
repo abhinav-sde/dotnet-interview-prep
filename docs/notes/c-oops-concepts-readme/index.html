@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#06080e" />
+  <meta name="description" content="C# &amp; OOPS Concepts" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+  <title>C# &amp; OOPS Concepts — .NET Interview Prep</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="../../index.html">
+        <span class="brand-logo-icon" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">.NET Interview Prep</span>
+          <span class="brand-tagline">C# · ASP.NET · EF Core</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="../../tracks/advanced-c-features/index.html" title="Advanced C# Features">T1</a></li><li><a class="nav-link" href="../../tracks/asp-net-core-essentials/index.html" title="ASP.NET Core Essentials">T2</a></li><li><a class="nav-link active" href="../../tracks/c-oops-concepts/index.html" title="C# &amp; OOPS Concepts">T3</a></li><li><a class="nav-link" href="../../tracks/entity-framework-core-linq/index.html" title="Entity Framework Core &amp; LINQ">T4</a></li><li><a class="nav-link" href="../../tracks/overview/index.html" title="Overview">T5</a></li>
+          <li><a class="nav-link" href="../../guide.html">Guide</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger-btn" type="button" data-open-search aria-label="Search notes">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="search-label">Search</span>
+          <kbd class="search-kbd">Ctrl K</kbd>
+        </button>
+        <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden></div>
+  <nav id="mobile-nav-panel" class="mobile-nav-panel" hidden>
+    <div class="mobile-nav-header">
+      <span>Navigate</span>
+      <button id="mobile-nav-close" class="mobile-nav-close" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a class="mobile-nav-link" href="../../index.html">Home</a></li>
+      <li><a class="mobile-nav-link" href="../../tracks/advanced-c-features/index.html">Advanced C# Features</a></li><li><a class="mobile-nav-link" href="../../tracks/asp-net-core-essentials/index.html">ASP.NET Core Essentials</a></li><li><a class="mobile-nav-link active" href="../../tracks/c-oops-concepts/index.html">C# &amp; OOPS Concepts</a></li><li><a class="mobile-nav-link" href="../../tracks/entity-framework-core-linq/index.html">Entity Framework Core &amp; LINQ</a></li><li><a class="mobile-nav-link" href="../../tracks/overview/index.html">Overview</a></li>
+      <li><a class="mobile-nav-link" href="../../guide.html">Guide</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <p class="breadcrumb-nav"><a href="../../index.html">Home</a> / <a href="../../tracks/c-oops-concepts/index.html">C# &amp; OOPS Concepts</a> / <span>C# &amp; OOPS Concepts</span></p>
+        <article class="prose"><h1 id="c-oops-concepts">C# &amp; OOPS Concepts</h1>
+<h3 id="table-of-contents">Table of Contents</h3>
+<div class="table-wrap"><table><thead><tr><th>No.</th><th>Questions</th></tr></thead><tbody>
+<tr><td>1</td><td><a href="#ienumerable-vs-iqueryable-vs-list---when-to-use-each">IEnumerable vs IQueryable vs List - When to Use Each</a></td></tr>
+<tr><td>2</td><td><a href="#equals-vs-">Equals() vs ==</a></td></tr>
+<tr><td>3</td><td><a href="#ref-out-and-in-parameters">ref, out, and in Parameters</a></td></tr>
+<tr><td>4</td><td><a href="#value-types-vs-reference-types">Value Types vs Reference Types</a></td></tr>
+<tr><td>5</td><td><a href="#abstract-class-vs-interface">Abstract Class vs Interface</a></td></tr>
+<tr><td>6</td><td><a href="#class-vs-structure">Class vs Structure</a></td></tr>
+<tr><td>7</td><td><a href="#overloading-vs-overriding">Overloading vs Overriding</a></td></tr>
+<tr><td>8</td><td><a href="#static-class-vs-singleton">Static Class vs Singleton</a></td></tr>
+<tr><td>9</td><td><a href="#partial-classes---why-and-when">Partial Classes - Why and When</a></td></tr>
+<tr><td>10</td><td><a href="#extension-methods">Extension Methods</a></td></tr>
+<tr><td>11</td><td><a href="#boxing-vs-unboxing">Boxing vs Unboxing</a></td></tr>
+<tr><td>12</td><td><a href="#const-vs-readonly">const vs readonly</a></td></tr>
+<tr><td>13</td><td><a href="#managed-vs-unmanaged-code">Managed vs Unmanaged Code</a></td></tr>
+<tr><td>14</td><td><a href="#events-vs-delegates">Events vs Delegates</a></td></tr>
+<tr><td>15</td><td><a href="#interface-conflicts-same-method-names">Interface Conflicts (Same Method Names)</a></td></tr>
+<tr><td>16</td><td><a href="#string-vs-stringbuilder">String vs StringBuilder</a></td></tr>
+<tr><td>17</td><td><a href="#access-modifiers">Access Modifiers</a></td></tr>
+<tr><td>18</td><td><a href="#throw-vs-throw-ex">throw vs throw ex</a></td></tr>
+</tbody></table></div>
+<hr />
+<h3 id="ienumerable-vs-iqueryable-vs-list-when-to-use-each">IEnumerable vs IQueryable vs List - When to Use Each</h3>
+<h4 id="ienumerable">IEnumerable</h4>
+<ul>
+<li>Used for in-memory collections</li>
+<li>Executes on client side</li>
+<li>Suitable for LINQ to Objects</li>
+<li>Best for: Already loaded data, small datasets</li>
+<li>Query execution happens in-memory</li>
+</ul>
+<h4 id="iqueryable">IQueryable</h4>
+<ul>
+<li>Used for out-of-memory collections (databases)</li>
+<li>Executes on server side</li>
+<li>Suitable for LINQ to SQL/EF</li>
+<li>Best for: Database queries, large datasets</li>
+<li>Supports expression trees, query optimization</li>
+<li>Allows filtering before loading data</li>
+</ul>
+<h4 id="list">List</h4>
+<ul>
+<li>Concrete implementation of IEnumerable</li>
+<li>Fixed type collection in memory</li>
+<li>Best for: Known dataset size, frequent access, indexing needed</li>
+<li>Provides methods like Add, Remove, Insert</li>
+</ul>
+<p><strong><a href="#table-of-contents">⬆ Back to Top</a></strong></p>
+<hr />
+<h3 id="equals-vs">Equals() vs ==</h3>
+<h4 id="operator">== operator</h4>
+<ul>
+<li>Checks reference equality for reference types (by default)</li>
+<li>Checks value equality for value types</li>
+<li>Can be overloaded</li>
+<li>Fast comparison</li>
+</ul>
+<h4 id="equals-method">Equals() method</h4>
+<ul>
+<li>Virtual method from Object class</li>
+<li>Can be overridden to define custom equality logic</li>
+<li>Checks value equality (when properly implemented)</li>
+<li>Safer for null checks (use obj?.Equals())</li>
+<li>More flexible for custom types</li>
+</ul>
+<h4 id="example">Example</h4>
+<pre><code>string a = &quot;hello&quot;;
+string b = &quot;hello&quot;;
+string c = new string(&quot;hello&quot;.ToCharArray());
+
+a == b      // true (string overloads ==)
+a == c      // true
+a.Equals(c) // true</code></pre>
+<p><strong><a href="#table-of-contents">⬆ Back to Top</a></strong></p>
+<hr />
+<h3 id="ref-out-and-in-parameters">ref, out, and in Parameters</h3>
+<h4 id="ref">ref</h4>
+<ul>
+<li>Variable must be initialized before passing</li>
+<li>Can read and modify the value</li>
+<li>Two-way communication</li>
+</ul>
+<h4 id="out">out</h4>
+<ul>
+<li>Variable need not be initialized before passing</li>
+<li>Must be assigned inside the method</li>
+<li>One-way communication (method to caller)</li>
+</ul>
+<h4 id="in">in</h4>
+<ul>
+<li>Pass by reference but read-only</li>
+<li>Prevents modification inside method</li>
+<li>Performance benefit for large structs</li>
+</ul>
+<h4 id="example">Example</h4>
+<pre><code>void RefExample(ref int x) { x += 10; } // x must be initialized
+void OutExample(out int x) { x = 10; }  // x need not be initialized
+void InExample(in int x) { int y = x; } // x cannot be modified</code></pre>
+<p><strong><a href="#table-of-contents">⬆ Back to Top</a></strong></p>
+<hr />
+<h3 id="value-types-vs-reference-types">Value Types vs Reference Types</h3>
+<h4 id="value-types">Value Types</h4>
+<ul>
+<li>Stored on stack</li>
+<li>Contains actual data</li>
+<li>Examples: int, float, struct, enum</li>
+<li>Copied by value</li>
+<li>No garbage collection overhead</li>
+<li>Default value initialized</li>
+</ul>
+<h4 id="reference-types">Reference Types</h4>
+<ul>
+<li>Stored on heap</li>
+<li>Contains reference to data</li>
+<li>Examples: class, interface, delegate, string</li>
+<li>Copied by reference</li>
+<li>Managed by garbage collector</li>
+<li>Default value is null</li>
+</ul>
+<p><strong><a href="#table-of-contents">⬆ Back to Top</a></strong></p>
+<hr />
+<h3 id="abstract-class-vs-interface">Abstract Class vs Interface</h3>
+<h4 id="abstract-class">Abstract Class</h4>
+<ul>
+<li>Can have implementation (methods with body)</li>
+<li>Can have fields and constructors</li>
+<li>Supports access modifiers</li>
+<li>Single inheritance only</li>
+<li>Use when: Classes share common implementation</li>
+</ul>
+<h4 id="interface">Interface</h4>
+<ul>
+<li>No implementation (until C# 8.0 default methods)</li>
+<li>Cannot have fields</li>
+<li>All members public by default</li>
+<li>Multiple inheritance supported</li>
+<li>Use when: Defining contracts, multiple inheritance needed</li>
+</ul>
+<p><strong><a href="#table-of-contents">⬆ Back to Top</a></strong></p>
+<hr />
+<h3 id="class-vs-structure">Class vs Structure</h3>
+<h4 id="class">Class</h4>
+<ul>
+<li>Reference type (heap)</li>
+<li>Supports inheritance</li>
+<li>Can be null</li>
+<li>Better for large, complex objects</li>
+<li>Can have explicit parameterless constructor</li>
+</ul>
+<h4 id="structure">Structure</h4>
+<ul>
+<li>Value type (stack)</li>
+<li>No inheritance (only interfaces)</li>
+<li>Cannot be null (unless nullable)</li>
+<li>Better for small, simple data</li>
+<li>Always has default parameterless constructor</li>
+</ul>
+<p><strong><a href="#table-of-contents">⬆ Back to Top</a></strong></p>
+<hr />
+<h3 id="overloading-vs-overriding">Overloading vs Overriding</h3>
+<h4 id="overloading">Overloading</h4>
+<ul>
+<li>Compile-time polymorphism</li>
+<li>Same method name, different parameters</li>
+<li>Same class or derived class</li>
+<li>No virtual/override keywords needed</li>
+</ul>
+<h4 id="overriding">Overriding</h4>
+<ul>
+<li>Runtime polymorphism</li>
+<li>Same method signature</li>
+<li>Base class has virtual/abstract method</li>
+<li>Derived class uses override keyword</li>
+</ul>
+<h4 id="example">Example</h4>
+<pre><code>// Overloading
+void Print(int x) { }
+void Print(string x) { }
+
+// Overriding
+class Base { public virtual void Show() { } }
+class Derived : Base { public override void Show() { } }</code></pre>
+<p><strong><a href="#table-of-contents">⬆ Back to Top</a></strong></p>
+<hr />
+<h3 id="static-class-vs-singleton">Static Class vs Singleton</h3>
+<h4 id="static-class">Static Class</h4>
+<ul>
+<li>Cannot be instantiated</li>
+<li>All members must be static</li>
+<li>Cannot implement interfaces</li>
+<li>Cannot have instance constructor</li>
+<li>Sealed by default</li>
+<li>Use when: Utility methods, no state needed</li>
+</ul>
+<h4 id="singleton">Singleton</h4>
+<ul>
+<li>Can be instantiated (once)</li>
+<li>Can implement interfaces</li>
+<li>Can have instance members</li>
+<li>Lazy initialization possible</li>
+<li>Can be passed as parameter</li>
+<li>Use when: Controlled single instance with state</li>
+</ul>
+<p><strong><a href="#table-of-contents">⬆ Back to Top</a></strong></p>
+<hr />
+<h3 id="partial-classes-why-and-when">Partial Classes - Why and When</h3>
+<h4 id="purpose">Purpose</h4>
+<ul>
+<li>Split class definition across multiple files</li>
+<li>Separate auto-generated code from manual code</li>
+<li>Team collaboration on same class</li>
+</ul>
+<h4 id="when-to-use">When to Use</h4>
+<ul>
+<li>Large classes</li>
+<li>Generated code (EF models, designer files)</li>
+<li>Separation of concerns</li>
+</ul>
+<h4 id="example">Example</h4>
+<pre><code>// File1.cs
+partial class Employee {
+    public string Name { get; set; }
+}
+
+// File2.cs
+partial class Employee {
+    public void Display() { }
+}</code></pre>
+<p><strong><a href="#table-of-contents">⬆ Back to Top</a></strong></p>
+<hr />
+<h3 id="extension-methods">Extension Methods</h3>
+<p>Extension methods allow adding methods to existing types without modifying them.</p>
+<h4 id="rules">Rules</h4>
+<ul>
+<li>Defined in static class</li>
+<li>Method must be static</li>
+<li>First parameter uses <code>this</code> keyword</li>
+</ul>
+<h4 id="example">Example</h4>
+<pre><code>public static class StringExtensions {
+    public static bool IsValidEmail(this string str) {
+        return str.Contains(&quot;@&quot;) &amp;&amp; str.Contains(&quot;.&quot;);
+    }
+}
+
+// Usage
+string email = &quot;test@example.com&quot;;
+bool valid = email.IsValidEmail();</code></pre>
+<p><strong><a href="#table-of-contents">⬆ Back to Top</a></strong></p>
+<hr />
+<h3 id="boxing-vs-unboxing">Boxing vs Unboxing</h3>
+<h4 id="boxing">Boxing</h4>
+<ul>
+<li>Converting value type to reference type</li>
+<li>Allocates heap memory</li>
+<li>Performance overhead</li>
+</ul>
+<h4 id="unboxing">Unboxing</h4>
+<ul>
+<li>Converting reference type back to value type</li>
+<li>Requires explicit cast</li>
+<li>Can throw InvalidCastException</li>
+</ul>
+<h4 id="example">Example</h4>
+<pre><code>int num = 10;
+object obj = num;        // Boxing
+int num2 = (int)obj;     // Unboxing</code></pre>
+<p><strong><a href="#table-of-contents">⬆ Back to Top</a></strong></p>
+<hr />
+<h3 id="const-vs-readonly">const vs readonly</h3>
+<h4 id="const">const</h4>
+<ul>
+<li>Compile-time constant</li>
+<li>Must be initialized at declaration</li>
+<li>Implicitly static</li>
+<li>Value types and strings only</li>
+<li>Better performance</li>
+</ul>
+<h4 id="readonly">readonly</h4>
+<ul>
+<li>Runtime constant</li>
+<li>Can be initialized in constructor</li>
+<li>Can be instance or static</li>
+<li>Any type allowed</li>
+<li>More flexible</li>
+</ul>
+<h4 id="example">Example</h4>
+<pre><code>public const double PI = 3.14159;
+public readonly DateTime CreatedDate = DateTime.Now;</code></pre>
+<p><strong><a href="#table-of-contents">⬆ Back to Top</a></strong></p>
+<hr />
+<h3 id="managed-vs-unmanaged-code">Managed vs Unmanaged Code</h3>
+<h4 id="managed-code">Managed Code</h4>
+<ul>
+<li>Executed by CLR (Common Language Runtime)</li>
+<li>Automatic memory management (GC)</li>
+<li>Type safety, security</li>
+<li>Examples: C#, VB.NET code</li>
+</ul>
+<h4 id="unmanaged-code">Unmanaged Code</h4>
+<ul>
+<li>Executed directly by OS</li>
+<li>Manual memory management</li>
+<li>No CLR features</li>
+<li>Examples: C, C++ code, Windows APIs</li>
+</ul>
+<p><strong><a href="#table-of-contents">⬆ Back to Top</a></strong></p>
+<hr />
+<h3 id="events-vs-delegates">Events vs Delegates</h3>
+<h4 id="delegate">Delegate</h4>
+<ul>
+<li>Type-safe function pointer</li>
+<li>Can be invoked by anyone</li>
+<li>Can be assigned</li>
+<li>Direct invocation</li>
+</ul>
+<h4 id="event">Event</h4>
+<ul>
+<li>Special delegate with restrictions</li>
+<li>Can only be invoked by containing class</li>
+<li>Subscribe/unsubscribe only (+=, -=)</li>
+<li>Encapsulation and safety</li>
+<li>Built on delegates</li>
+</ul>
+<h4 id="example">Example</h4>
+<pre><code>// Delegate
+public delegate void NotifyHandler();
+public NotifyHandler OnNotify;
+
+// Event
+public event NotifyHandler OnNotify;</code></pre>
+<p><strong><a href="#table-of-contents">⬆ Back to Top</a></strong></p>
+<hr />
+<h3 id="interface-conflicts-same-method-names">Interface Conflicts (Same Method Names)</h3>
+<p>When implementing multiple interfaces with same method signature, use explicit interface implementation.</p>
+<h4 id="example">Example</h4>
+<pre><code>interface IA { void Print(); }
+interface IB { void Print(); }
+
+class Test : IA, IB {
+    void IA.Print() { Console.WriteLine(&quot;IA&quot;); }
+    void IB.Print() { Console.WriteLine(&quot;IB&quot;); }
+}
+
+// Usage
+Test t = new Test();
+((IA)t).Print();  // Calls IA.Print()
+((IB)t).Print();  // Calls IB.Print()</code></pre>
+<p><strong><a href="#table-of-contents">⬆ Back to Top</a></strong></p>
+<hr />
+<h3 id="string-vs-stringbuilder">String vs StringBuilder</h3>
+<h4 id="string">String</h4>
+<ul>
+<li>Immutable (cannot be changed)</li>
+<li>Creates new object on modification</li>
+<li>Thread-safe</li>
+<li>Use when: Few modifications</li>
+</ul>
+<h4 id="stringbuilder">StringBuilder</h4>
+<ul>
+<li>Mutable (can be changed)</li>
+<li>Modifies same object</li>
+<li>Not thread-safe</li>
+<li>Better performance for multiple concatenations</li>
+<li>Use when: Many string operations</li>
+</ul>
+<p><strong><a href="#table-of-contents">⬆ Back to Top</a></strong></p>
+<hr />
+<h3 id="access-modifiers">Access Modifiers</h3>
+<ul>
+<li><strong>public</strong>: Accessible everywhere</li>
+<li><strong>private</strong>: Accessible only within class</li>
+<li><strong>protected</strong>: Accessible in class and derived classes</li>
+<li><strong>internal</strong>: Accessible within same assembly</li>
+<li><strong>protected internal</strong>: Protected OR internal</li>
+<li><strong>private protected</strong>: Protected AND internal</li>
+</ul>
+<p><strong><a href="#table-of-contents">⬆ Back to Top</a></strong></p>
+<hr />
+<h3 id="throw-vs-throw-ex">throw vs throw ex</h3>
+<h4 id="throw">throw</h4>
+<ul>
+<li>Preserves original stack trace</li>
+<li>Better for debugging</li>
+<li>Recommended</li>
+</ul>
+<h4 id="throw-ex">throw ex</h4>
+<ul>
+<li>Resets stack trace</li>
+<li>Loses original error location</li>
+<li>Not recommended</li>
+</ul>
+<p><strong><a href="#table-of-contents">⬆ Back to Top</a></strong></p></article>
+        <div class="pager">
+          <a href="../asp-net-core-essentials-readme/index.html">← ASP.NET Core Essentials</a>
+          <a href="../entity-framework-core-linq-readme/index.html">Entity Framework Core &amp; LINQ →</a>
+        </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>.NET Interview Prep is a study series. Open a track, read the notes, then practice the questions aloud.</p></div>
+  </footer>
+  <div id="search-modal" class="search-modal-backdrop" aria-hidden="true">
+    <div class="search-modal-panel">
+      <div class="search-input-wrapper">
+        <input id="search-input" class="search-input" type="text" placeholder="Search notes, tracks, questions…" />
+        <kbd class="search-kbd" id="search-close-btn">ESC</kbd>
+      </div>
+      <div id="search-results" class="search-results-list"></div>
+    </div>
+  </div>
+  <script>window.SITE_SEARCH = [{"title":"Advanced C# Features","track":"Advanced C# Features","text":"# Advanced C# Features ### Table of Contents | No. | Questions | | --- | --------- | | 1 | [Generics & Constraints](#generics--constraints) | | 2 | [LINQ Deep Dive](#linq-deep-dive","url":"../advanced-c-features-readme/index.html"},{"title":"ASP.NET Core Essentials","track":"ASP.NET Core Essentials","text":"# ASP.NET Core Essentials ### Table of Contents | No. | Questions | | --- | --------- | | 1 | [Role of Startup.cs - ConfigureServices vs Configure](#role-of-startupcs---configurese","url":"../asp-net-core-essentials-readme/index.html"},{"title":"C# & OOPS Concepts","track":"C# & OOPS Concepts","text":"# C# & OOPS Concepts ### Table of Contents | No. | Questions | | --- | --------- | | 1 | [IEnumerable vs IQueryable vs List - When to Use Each](#ienumerable-vs-iqueryable-vs-list--","url":"./index.html"},{"title":"Entity Framework Core & LINQ","track":"Entity Framework Core & LINQ","text":"# Entity Framework Core & LINQ ### Table of Contents | No. | Questions | | --- | --------- | | 1 | [Lazy Loading vs Eager Loading](#lazy-loading-vs-eager-loading) | | 2 | [EF Core ","url":"../entity-framework-core-linq-readme/index.html"},{"title":".NET Interview Prep (C#, ASP.NET Core)","track":"Overview","text":"# .NET Interview Prep (C#, ASP.NET Core) Welcome to the .NET Interview Questions repository. This guide covers C#, OOP in C#, ASP.NET Core, EF Core, and LINQ, with deeper Q&A track","url":"../readme/index.html"}];</script>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>

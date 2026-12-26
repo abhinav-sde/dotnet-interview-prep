@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#06080e" />
+  <meta name="description" content="This series covers the C# and ASP.NET Core questions that dominate backend interviews." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/site.css" />
+  <title>.NET Interview Prep</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="./index.html">
+        <span class="brand-logo-icon" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">.NET Interview Prep</span>
+          <span class="brand-tagline">C# · ASP.NET · EF Core</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="./tracks/advanced-c-features/index.html" title="Advanced C# Features">T1</a></li><li><a class="nav-link" href="./tracks/asp-net-core-essentials/index.html" title="ASP.NET Core Essentials">T2</a></li><li><a class="nav-link" href="./tracks/c-oops-concepts/index.html" title="C# &amp; OOPS Concepts">T3</a></li><li><a class="nav-link" href="./tracks/entity-framework-core-linq/index.html" title="Entity Framework Core &amp; LINQ">T4</a></li><li><a class="nav-link" href="./tracks/overview/index.html" title="Overview">T5</a></li>
+          <li><a class="nav-link" href="./guide.html">Guide</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger-btn" type="button" data-open-search aria-label="Search notes">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="search-label">Search</span>
+          <kbd class="search-kbd">Ctrl K</kbd>
+        </button>
+        <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden></div>
+  <nav id="mobile-nav-panel" class="mobile-nav-panel" hidden>
+    <div class="mobile-nav-header">
+      <span>Navigate</span>
+      <button id="mobile-nav-close" class="mobile-nav-close" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a class="mobile-nav-link" href="./index.html">Home</a></li>
+      <li><a class="mobile-nav-link" href="./tracks/advanced-c-features/index.html">Advanced C# Features</a></li><li><a class="mobile-nav-link" href="./tracks/asp-net-core-essentials/index.html">ASP.NET Core Essentials</a></li><li><a class="mobile-nav-link" href="./tracks/c-oops-concepts/index.html">C# &amp; OOPS Concepts</a></li><li><a class="mobile-nav-link" href="./tracks/entity-framework-core-linq/index.html">Entity Framework Core &amp; LINQ</a></li><li><a class="mobile-nav-link" href="./tracks/overview/index.html">Overview</a></li>
+      <li><a class="mobile-nav-link" href="./guide.html">Guide</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    
+    <section class="hero">
+      <div class="hero-media" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <p class="hero-badge"><span class="pulse-dot"></span> Notes first, then every interview question</p>
+        <h1 class="hero-brand">.NET Interview Prep</h1>
+        <p class="dek">This series covers the C# and ASP.NET Core questions that dominate backend interviews.</p>
+        <p class="actions">
+          <a class="button" href="./notes/c-oops-concepts-readme/index.html">Start with the first track</a>
+          <a class="button quiet" href="#tracks">Browse the tracks</a>
+          <a class="button quiet" href="./guide.html">How to read</a>
+        </p>
+      </div>
+    </section>
+    <div class="stat-ticker">
+      <div class="stat-item"><div class="stat-value">5</div><div class="stat-label">Tracks</div></div>
+      <div class="stat-item"><div class="stat-value">5</div><div class="stat-label">Notes</div></div>
+      <div class="stat-item"><div class="stat-value">5</div><div class="stat-label">Guides</div></div>
+      <div class="stat-item"><div class="stat-value">Ctrl K</div><div class="stat-label">Search</div></div>
+    </div>
+    <section class="home-section">
+      <div class="section-header-row"><div><h2 class="section-heading">Note doorways</h2><p class="section-dek">Jump straight into a page people open first.</p></div></div>
+      <div class="milestone-rail"><a class="milestone-pill" href="./notes/advanced-c-features-readme/index.html">Advanced C# Features</a><a class="milestone-pill" href="./notes/asp-net-core-essentials-readme/index.html">ASP.NET Core Essentials</a><a class="milestone-pill" href="./notes/c-oops-concepts-readme/index.html">C# &amp; OOPS Concepts</a><a class="milestone-pill" href="./notes/entity-framework-core-linq-readme/index.html">Entity Framework Core &amp; LINQ</a><a class="milestone-pill" href="./notes/readme/index.html">.NET Interview Prep (C#, ASP.NET Core)</a></div>
+    </section>
+    <section class="home-section" id="tracks">
+      <div class="section-center"><h2 class="section-heading">Study tracks</h2><p class="section-dek">One panel per track. Open the notes, then practice the questions.</p></div>
+      <div class="season-grid">
+    <a class="season-card" href="./tracks/advanced-c-features/index.html">
+      <div class="season-card-header">
+        <span class="season-number">Track 1</span>
+        <span class="season-count">1 notes</span>
+      </div>
+      <h3 class="season-card-title">Advanced C# Features</h3>
+      <p class="season-card-dek">Advanced C# Features</p>
+      <span class="season-card-cta">Open track →</span>
+    </a>
+    <a class="season-card" href="./tracks/asp-net-core-essentials/index.html">
+      <div class="season-card-header">
+        <span class="season-number">Track 2</span>
+        <span class="season-count">1 notes</span>
+      </div>
+      <h3 class="season-card-title">ASP.NET Core Essentials</h3>
+      <p class="season-card-dek">ASP.NET Core Essentials</p>
+      <span class="season-card-cta">Open track →</span>
+    </a>
+    <a class="season-card" href="./tracks/c-oops-concepts/index.html">
+      <div class="season-card-header">
+        <span class="season-number">Track 3</span>
+        <span class="season-count">1 notes</span>
+      </div>
+      <h3 class="season-card-title">C# &amp; OOPS Concepts</h3>
+      <p class="season-card-dek">C# &amp; OOPS Concepts</p>
+      <span class="season-card-cta">Open track →</span>
+    </a>
+    <a class="season-card" href="./tracks/entity-framework-core-linq/index.html">
+      <div class="season-card-header">
+        <span class="season-number">Track 4</span>
+        <span class="season-count">1 notes</span>
+      </div>
+      <h3 class="season-card-title">Entity Framework Core &amp; LINQ</h3>
+      <p class="season-card-dek">Entity Framework Core &amp; LINQ</p>
+      <span class="season-card-cta">Open track →</span>
+    </a>
+    <a class="season-card" href="./tracks/overview/index.html">
+      <div class="season-card-header">
+        <span class="season-number">Track 5</span>
+        <span class="season-count">1 notes</span>
+      </div>
+      <h3 class="season-card-title">Overview</h3>
+      <p class="season-card-dek">.NET Interview Prep (C#, ASP.NET Core)</p>
+      <span class="season-card-cta">Open track →</span>
+    </a></div>
+    </section>
+    <section class="home-section">
+      <div class="method-panel">
+        <div class="section-center"><h2 class="section-heading">How a study page works</h2><p class="section-dek">Same reading order. Short answers. Then the deeper note.</p></div>
+        <div class="ladder-grid">
+          <article class="ladder-card"><p class="ladder-level">Ask</p><h3>Name the idea</h3><p>Start with the definition an interviewer expects in one or two sentences.</p></article>
+          <article class="ladder-card"><p class="ladder-level">Show</p><h3>Give the mechanism</h3><p>Then the moving parts: layers, queries, APIs, or algorithm steps.</p></article>
+          <article class="ladder-card"><p class="ladder-level">Compare</p><h3>State the tradeoff</h3><p>Say when this choice wins, and what it costs.</p></article>
+          <article class="ladder-card"><p class="ladder-level">Practice</p><h3>Answer aloud</h3><p>Close the note and explain it as if the interviewer is waiting.</p></article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>.NET Interview Prep is a study series. Open a track, read the notes, then practice the questions aloud.</p></div>
+  </footer>
+  <div id="search-modal" class="search-modal-backdrop" aria-hidden="true">
+    <div class="search-modal-panel">
+      <div class="search-input-wrapper">
+        <input id="search-input" class="search-input" type="text" placeholder="Search notes, tracks, questions…" />
+        <kbd class="search-kbd" id="search-close-btn">ESC</kbd>
+      </div>
+      <div id="search-results" class="search-results-list"></div>
+    </div>
+  </div>
+  <script>window.SITE_SEARCH = [{"title":"Advanced C# Features","track":"Advanced C# Features","text":"# Advanced C# Features ### Table of Contents | No. | Questions | | --- | --------- | | 1 | [Generics & Constraints](#generics--constraints) | | 2 | [LINQ Deep Dive](#linq-deep-dive","url":"./notes/advanced-c-features-readme/index.html"},{"title":"ASP.NET Core Essentials","track":"ASP.NET Core Essentials","text":"# ASP.NET Core Essentials ### Table of Contents | No. | Questions | | --- | --------- | | 1 | [Role of Startup.cs - ConfigureServices vs Configure](#role-of-startupcs---configurese","url":"./notes/asp-net-core-essentials-readme/index.html"},{"title":"C# & OOPS Concepts","track":"C# & OOPS Concepts","text":"# C# & OOPS Concepts ### Table of Contents | No. | Questions | | --- | --------- | | 1 | [IEnumerable vs IQueryable vs List - When to Use Each](#ienumerable-vs-iqueryable-vs-list--","url":"./notes/c-oops-concepts-readme/index.html"},{"title":"Entity Framework Core & LINQ","track":"Entity Framework Core & LINQ","text":"# Entity Framework Core & LINQ ### Table of Contents | No. | Questions | | --- | --------- | | 1 | [Lazy Loading vs Eager Loading](#lazy-loading-vs-eager-loading) | | 2 | [EF Core ","url":"./notes/entity-framework-core-linq-readme/index.html"},{"title":".NET Interview Prep (C#, ASP.NET Core)","track":"Overview","text":"# .NET Interview Prep (C#, ASP.NET Core) Welcome to the .NET Interview Questions repository. This guide covers C#, OOP in C#, ASP.NET Core, EF Core, and LINQ, with deeper Q&A track","url":"./notes/readme/index.html"}];</script>
+  <script src="./assets/site.js"></script>
+</body>
+</html>

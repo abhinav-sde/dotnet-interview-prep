@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#06080e" />
+  <meta name="description" content="This series covers the C# and ASP.NET Core questions that dominate backend interviews." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/site.css" />
+  <title>How to read — .NET Interview Prep</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="./index.html">
+        <span class="brand-logo-icon" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">.NET Interview Prep</span>
+          <span class="brand-tagline">C# · ASP.NET · EF Core</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="./tracks/advanced-c-features/index.html" title="Advanced C# Features">T1</a></li><li><a class="nav-link" href="./tracks/asp-net-core-essentials/index.html" title="ASP.NET Core Essentials">T2</a></li><li><a class="nav-link" href="./tracks/c-oops-concepts/index.html" title="C# &amp; OOPS Concepts">T3</a></li><li><a class="nav-link" href="./tracks/entity-framework-core-linq/index.html" title="Entity Framework Core &amp; LINQ">T4</a></li><li><a class="nav-link" href="./tracks/overview/index.html" title="Overview">T5</a></li>
+          <li><a class="nav-link active" href="./guide.html">Guide</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger-btn" type="button" data-open-search aria-label="Search notes">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="search-label">Search</span>
+          <kbd class="search-kbd">Ctrl K</kbd>
+        </button>
+        <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden></div>
+  <nav id="mobile-nav-panel" class="mobile-nav-panel" hidden>
+    <div class="mobile-nav-header">
+      <span>Navigate</span>
+      <button id="mobile-nav-close" class="mobile-nav-close" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a class="mobile-nav-link" href="./index.html">Home</a></li>
+      <li><a class="mobile-nav-link" href="./tracks/advanced-c-features/index.html">Advanced C# Features</a></li><li><a class="mobile-nav-link" href="./tracks/asp-net-core-essentials/index.html">ASP.NET Core Essentials</a></li><li><a class="mobile-nav-link" href="./tracks/c-oops-concepts/index.html">C# &amp; OOPS Concepts</a></li><li><a class="mobile-nav-link" href="./tracks/entity-framework-core-linq/index.html">Entity Framework Core &amp; LINQ</a></li><li><a class="mobile-nav-link" href="./tracks/overview/index.html">Overview</a></li>
+      <li><a class="mobile-nav-link" href="./guide.html">Guide</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <p class="kicker">How to read</p><div class="page-banner"><h1>Read the tracks in order</h1><p class="dek">This series covers the C# and ASP.NET Core questions that dominate backend interviews.</p></div><article class="prose"><h1 id="net-interview-prep-c-asp-net-core">.NET Interview Prep (C#, ASP.NET Core)</h1>
+<p>Welcome to the .NET Interview Questions repository. This guide covers C#, OOP in C#, ASP.NET Core, EF Core, and LINQ, with deeper Q&amp;A tracks in each folder.</p>
+<h2 id="table-of-contents">Table of Contents</h2>
+<h3 id="1-c-language">1. C# Language</h3>
+<ul>
+<li>1.1 <a href="#11-value-types-vs-reference-types">Value types vs reference types</a></li>
+<li>1.2 <a href="#12-class-vs-struct-vs-record">class vs struct vs record</a></li>
+<li>1.3 <a href="#13-boxing-and-unboxing">Boxing and unboxing</a></li>
+<li>1.4 <a href="#14-const-vs-readonly">const vs readonly</a></li>
+<li>1.5 <a href="#15-ref-out-and-in">ref, out, and in</a></li>
+</ul>
+<h3 id="2-oop-in-c">2. OOP in C#</h3>
+<ul>
+<li>2.1 <a href="#21-abstract-class-vs-interface">Abstract class vs interface</a></li>
+<li>2.2 <a href="#22-overloading-vs-overriding">Overloading vs overriding</a></li>
+<li>2.3 <a href="#23--vs-equals">== vs Equals</a></li>
+<li>2.4 <a href="#24-string-vs-stringbuilder">string vs StringBuilder</a></li>
+</ul>
+<h3 id="3-advanced-c">3. Advanced C#</h3>
+<ul>
+<li>3.1 <a href="#31-generics">Generics</a></li>
+<li>3.2 <a href="#32-linq-execution">LINQ execution</a></li>
+<li>3.3 <a href="#33-asyncawait">async/await</a></li>
+<li>3.4 <a href="#34-ienumerable-vs-iqueryable-vs-list">IEnumerable vs IQueryable vs List</a></li>
+</ul>
+<h3 id="4-asp-net-core">4. ASP.NET Core</h3>
+<ul>
+<li>4.1 <a href="#41-request-pipeline-and-middleware">Request pipeline and middleware</a></li>
+<li>4.2 <a href="#42-dependency-injection-lifetimes">Dependency injection lifetimes</a></li>
+<li>4.3 <a href="#43-filters-vs-middleware">Filters vs middleware</a></li>
+<li>4.4 <a href="#44-authentication-and-authorization">Authentication and authorization</a></li>
+</ul>
+<h3 id="5-ef-core">5. EF Core</h3>
+<ul>
+<li>5.1 <a href="#51-dbcontext-role">DbContext role</a></li>
+<li>5.2 <a href="#52-tracking-vs-no-tracking">Tracking vs no-tracking</a></li>
+<li>5.3 <a href="#53-lazy-eager-and-explicit-loading">Lazy, eager, and explicit loading</a></li>
+<li>5.4 <a href="#54-what-is-the-n1-problem">What is the N+1 problem?</a></li>
+</ul>
+<h3 id="6-study-tracks-in-this-repo">6. Study Tracks in This Repo</h3>
+<ul>
+<li>6.1 <a href="#61-topic-index">Topic index</a></li>
+</ul>
+<hr />
+<h2 id="1-c-language">1. C# Language</h2>
+<h3 id="1-1-value-types-vs-reference-types">1.1 Value types vs reference types</h3>
+<ul>
+<li>Value types store data directly and copy by value. Examples: <code>int</code>, <code>struct</code>.</li>
+<li>Reference types store a reference to heap data. Examples: <code>class</code>, <code>string</code>, arrays.</li>
+</ul>
+<h3 id="1-2-class-vs-struct-vs-record">1.2 class vs struct vs record</h3>
+<ul>
+<li><strong>class</strong>: reference type, inheritance.</li>
+<li><strong>struct</strong>: value type, best for small immutable data.</li>
+<li><strong>record</strong>: value-based equality, concise immutable models.</li>
+</ul>
+<h3 id="1-3-boxing-and-unboxing">1.3 Boxing and unboxing</h3>
+<ul>
+<li>Boxing wraps a value type as <code>object</code>. Unboxing extracts it.</li>
+<li>Both allocate or copy and should be avoided in hot paths.</li>
+</ul>
+<h3 id="1-4-const-vs-readonly">1.4 const vs readonly</h3>
+<ul>
+<li><code>const</code> is compile-time and implicitly static.</li>
+<li><code>readonly</code> is assigned in declaration or constructor and can be instance-level.</li>
+</ul>
+<h3 id="1-5-ref-out-and-in">1.5 ref, out, and in</h3>
+<ul>
+<li><code>ref</code>: pass by reference, must be assigned before the call.</li>
+<li><code>out</code>: pass by reference, must be assigned by the callee.</li>
+<li><code>in</code>: readonly pass by reference, useful for large structs.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="2-oop-in-c">2. OOP in C#</h2>
+<h3 id="2-1-abstract-class-vs-interface">2.1 Abstract class vs interface</h3>
+<ul>
+<li>Abstract class can hold state and shared implementation.</li>
+<li>Interface defines a contract. A class can implement many interfaces.</li>
+</ul>
+<h3 id="2-2-overloading-vs-overriding">2.2 Overloading vs overriding</h3>
+<ul>
+<li>Overloading: same name, different signature, compile time.</li>
+<li>Overriding: <code>virtual</code>/<code>override</code>, runtime polymorphism.</li>
+</ul>
+<h3 id="2-3-vs-equals">2.3 == vs Equals</h3>
+<ul>
+<li><code>==</code> can be overloaded. For reference types it defaults to reference equality unless overloaded.</li>
+<li><code>Equals</code> is the virtual equality method and should stay consistent with <code>GetHashCode</code>.</li>
+</ul>
+<h3 id="2-4-string-vs-stringbuilder">2.4 string vs StringBuilder</h3>
+<ul>
+<li><code>string</code> is immutable. Repeated concatenation allocates.</li>
+<li><code>StringBuilder</code> mutates a buffer and is better for loops.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="3-advanced-c">3. Advanced C#</h2>
+<h3 id="3-1-generics">3.1 Generics</h3>
+<ul>
+<li>Type-safe reusable code without boxing.</li>
+<li>Constraints (<code>where T : class</code>, <code>new()</code>, interface) restrict allowed type arguments.</li>
+</ul>
+<h3 id="3-2-linq-execution">3.2 LINQ execution</h3>
+<ul>
+<li>Deferred execution: the query runs when enumerated.</li>
+<li>Immediate operators: <code>ToList</code>, <code>Count</code>, <code>First</code>. Watch multiple enumeration.</li>
+</ul>
+<h3 id="3-3-async-await">3.3 async/await</h3>
+<ul>
+<li>Frees the thread during I/O waits.</li>
+<li>Avoid <code>.Result</code> and <code>.Wait()</code> on ASP.NET request threads. Use <code>ConfigureAwait</code> appropriately in libraries.</li>
+</ul>
+<h3 id="3-4-ienumerable-vs-iqueryable-vs-list">3.4 IEnumerable vs IQueryable vs List</h3>
+<ul>
+<li><code>IEnumerable</code>: in-memory iteration.</li>
+<li><code>IQueryable</code>: expression tree that a provider can translate to SQL.</li>
+<li><code>List</code>: materialized, indexable collection.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="4-asp-net-core">4. ASP.NET Core</h2>
+<h3 id="4-1-request-pipeline-and-middleware">4.1 Request pipeline and middleware</h3>
+<ul>
+<li>Middleware components form a chain. Each can run logic, call <code>next</code>, or short-circuit.</li>
+<li>Order matters: exception handling, HTTPS, routing, auth, endpoints.</li>
+</ul>
+<h3 id="4-2-dependency-injection-lifetimes">4.2 Dependency injection lifetimes</h3>
+<ul>
+<li><strong>Singleton</strong>: one instance for the app.</li>
+<li><strong>Scoped</strong>: one instance per request.</li>
+<li><strong>Transient</strong>: new instance every resolve.</li>
+<li>A singleton must not capture a scoped service.</li>
+</ul>
+<h3 id="4-3-filters-vs-middleware">4.3 Filters vs middleware</h3>
+<ul>
+<li>Middleware sees every request.</li>
+<li>Filters run in the MVC/API action pipeline and know about actions, models, and results.</li>
+</ul>
+<h3 id="4-4-authentication-and-authorization">4.4 Authentication and authorization</h3>
+<ul>
+<li>Authentication identifies the caller, often with JWT or cookies.</li>
+<li>Authorization decides whether that identity may perform the action, via roles, policies, or claims.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="5-ef-core">5. EF Core</h2>
+<h3 id="5-1-dbcontext-role">5.1 DbContext role</h3>
+<ul>
+<li>Unit of work and session with the database.</li>
+<li>Tracks entities, translates LINQ, and saves changes in a transaction.</li>
+</ul>
+<h3 id="5-2-tracking-vs-no-tracking">5.2 Tracking vs no-tracking</h3>
+<ul>
+<li>Tracking is required for updates.</li>
+<li><code>AsNoTracking</code> is cheaper for read-only queries.</li>
+</ul>
+<h3 id="5-3-lazy-eager-and-explicit-loading">5.3 Lazy, eager, and explicit loading</h3>
+<ul>
+<li><strong>Eager</strong>: <code>Include</code> loads related data up front.</li>
+<li><strong>Lazy</strong>: loads on navigation access and can cause extra queries.</li>
+<li><strong>Explicit</strong>: load related data on demand with <code>Entry().Collection().Load()</code>.</li>
+</ul>
+<h3 id="5-4-what-is-the-n-1-problem">5.4 What is the N+1 problem?</h3>
+<ul>
+<li>One query loads parents, then one extra query per parent loads children.</li>
+<li>Fix with <code>Include</code>, projection, or a joined query.</li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<h2 id="6-study-tracks-in-this-repo">6. Study Tracks in This Repo</h2>
+<h3 id="6-1-topic-index">6.1 Topic index</h3>
+<ul>
+<li><a href="./C%23%20%26%20OOPS%20Concepts/README.md">C# &amp; OOPS Concepts</a></li>
+<li><a href="./Advanced%20C%23%20Features/README.md">Advanced C# Features</a></li>
+<li><a href="./ASP.NET%20Core%20Essentials/README.md">ASP.NET Core Essentials</a></li>
+<li><a href="./Entity%20Framework%20Core%20%26%20LINQ/README.md">Entity Framework Core &amp; LINQ</a></li>
+</ul>
+<p><a href="#table-of-contents">Back to Top</a></p>
+<hr />
+<p>Personal Project by Abhinav Jha</p></article>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>.NET Interview Prep is a study series. Open a track, read the notes, then practice the questions aloud.</p></div>
+  </footer>
+  <div id="search-modal" class="search-modal-backdrop" aria-hidden="true">
+    <div class="search-modal-panel">
+      <div class="search-input-wrapper">
+        <input id="search-input" class="search-input" type="text" placeholder="Search notes, tracks, questions…" />
+        <kbd class="search-kbd" id="search-close-btn">ESC</kbd>
+      </div>
+      <div id="search-results" class="search-results-list"></div>
+    </div>
+  </div>
+  <script>window.SITE_SEARCH = [{"title":"Advanced C# Features","track":"Advanced C# Features","text":"# Advanced C# Features ### Table of Contents | No. | Questions | | --- | --------- | | 1 | [Generics & Constraints](#generics--constraints) | | 2 | [LINQ Deep Dive](#linq-deep-dive","url":"./notes/advanced-c-features-readme/index.html"},{"title":"ASP.NET Core Essentials","track":"ASP.NET Core Essentials","text":"# ASP.NET Core Essentials ### Table of Contents | No. | Questions | | --- | --------- | | 1 | [Role of Startup.cs - ConfigureServices vs Configure](#role-of-startupcs---configurese","url":"./notes/asp-net-core-essentials-readme/index.html"},{"title":"C# & OOPS Concepts","track":"C# & OOPS Concepts","text":"# C# & OOPS Concepts ### Table of Contents | No. | Questions | | --- | --------- | | 1 | [IEnumerable vs IQueryable vs List - When to Use Each](#ienumerable-vs-iqueryable-vs-list--","url":"./notes/c-oops-concepts-readme/index.html"},{"title":"Entity Framework Core & LINQ","track":"Entity Framework Core & LINQ","text":"# Entity Framework Core & LINQ ### Table of Contents | No. | Questions | | --- | --------- | | 1 | [Lazy Loading vs Eager Loading](#lazy-loading-vs-eager-loading) | | 2 | [EF Core ","url":"./notes/entity-framework-core-linq-readme/index.html"},{"title":".NET Interview Prep (C#, ASP.NET Core)","track":"Overview","text":"# .NET Interview Prep (C#, ASP.NET Core) Welcome to the .NET Interview Questions repository. This guide covers C#, OOP in C#, ASP.NET Core, EF Core, and LINQ, with deeper Q&A track","url":"./notes/readme/index.html"}];</script>
+  <script src="./assets/site.js"></script>
+</body>
+</html>

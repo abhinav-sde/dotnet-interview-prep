@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#06080e" />
+  <meta name="description" content="Entity Framework Core &amp; LINQ" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Outfit:wght@500;600;700;800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../../assets/site.css" />
+  <title>Entity Framework Core &amp; LINQ — .NET Interview Prep</title>
+</head>
+<body>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand-link" href="../../index.html">
+        <span class="brand-logo-icon" aria-hidden="true"></span>
+        <span class="brand-text">
+          <span class="brand-title">.NET Interview Prep</span>
+          <span class="brand-tagline">C# · ASP.NET · EF Core</span>
+        </span>
+      </a>
+      <nav class="desktop-nav" aria-label="Main Navigation">
+        <ul class="nav-links">
+          <li><a class="nav-link" href="../../tracks/advanced-c-features/index.html" title="Advanced C# Features">T1</a></li><li><a class="nav-link" href="../../tracks/asp-net-core-essentials/index.html" title="ASP.NET Core Essentials">T2</a></li><li><a class="nav-link" href="../../tracks/c-oops-concepts/index.html" title="C# &amp; OOPS Concepts">T3</a></li><li><a class="nav-link active" href="../../tracks/entity-framework-core-linq/index.html" title="Entity Framework Core &amp; LINQ">T4</a></li><li><a class="nav-link" href="../../tracks/overview/index.html" title="Overview">T5</a></li>
+          <li><a class="nav-link" href="../../guide.html">Guide</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button class="search-trigger-btn" type="button" data-open-search aria-label="Search notes">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span class="search-label">Search</span>
+          <kbd class="search-kbd">Ctrl K</kbd>
+        </button>
+        <button id="mobile-nav-toggle" class="mobile-nav-toggle" type="button" aria-label="Open menu" aria-expanded="false">
+          <span class="hamburger-line"></span><span class="hamburger-line"></span><span class="hamburger-line"></span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <div id="mobile-nav-backdrop" class="mobile-nav-backdrop" hidden></div>
+  <nav id="mobile-nav-panel" class="mobile-nav-panel" hidden>
+    <div class="mobile-nav-header">
+      <span>Navigate</span>
+      <button id="mobile-nav-close" class="mobile-nav-close" type="button" aria-label="Close menu">✕</button>
+    </div>
+    <ul class="mobile-nav-links">
+      <li><a class="mobile-nav-link" href="../../index.html">Home</a></li>
+      <li><a class="mobile-nav-link" href="../../tracks/advanced-c-features/index.html">Advanced C# Features</a></li><li><a class="mobile-nav-link" href="../../tracks/asp-net-core-essentials/index.html">ASP.NET Core Essentials</a></li><li><a class="mobile-nav-link" href="../../tracks/c-oops-concepts/index.html">C# &amp; OOPS Concepts</a></li><li><a class="mobile-nav-link active" href="../../tracks/entity-framework-core-linq/index.html">Entity Framework Core &amp; LINQ</a></li><li><a class="mobile-nav-link" href="../../tracks/overview/index.html">Overview</a></li>
+      <li><a class="mobile-nav-link" href="../../guide.html">Guide</a></li>
+    </ul>
+  </nav>
+  <main class="wrap">
+    <p class="breadcrumb-nav"><a href="../../index.html">Home</a> / <a href="../../tracks/entity-framework-core-linq/index.html">Entity Framework Core &amp; LINQ</a> / <span>Entity Framework Core &amp; LINQ</span></p>
+        <article class="prose"><h1 id="entity-framework-core-linq">Entity Framework Core &amp; LINQ</h1>
+<h3 id="table-of-contents">Table of Contents</h3>
+<div class="table-wrap"><table><thead><tr><th>No.</th><th>Questions</th></tr></thead><tbody>
+<tr><td>1</td><td><a href="#lazy-loading-vs-eager-loading">Lazy Loading vs Eager Loading</a></td></tr>
+<tr><td>2</td><td><a href="#ef-core-migrations">EF Core Migrations</a></td></tr>
+<tr><td>3</td><td><a href="#code-first-vs-db-first">Code First vs DB First</a></td></tr>
+<tr><td>4</td><td><a href="#what-is-ef-core---pros--cons">What is EF Core - Pros &amp; Cons</a></td></tr>
+<tr><td>5</td><td><a href="#firstordefault-vs-singleordefault">FirstOrDefault vs SingleOrDefault</a></td></tr>
+<tr><td>6</td><td><a href="#find-vs-firstordefault">Find() vs FirstOrDefault()</a></td></tr>
+<tr><td>7</td><td><a href="#savechanges-vs-savechangesasync">SaveChanges() vs SaveChangesAsync()</a></td></tr>
+<tr><td>8</td><td><a href="#navigation-properties">Navigation Properties</a></td></tr>
+<tr><td>9</td><td><a href="#asnotracking-vs-astracking">AsNoTracking() vs AsTracking()</a></td></tr>
+<tr><td>10</td><td><a href="#indexes-in-ef-core">Indexes in EF Core</a></td></tr>
+<tr><td>11</td><td><a href="#repository-pattern">Repository Pattern</a></td></tr>
+<tr><td>12</td><td><a href="#raw-sql-queries">Raw SQL Queries</a></td></tr>
+<tr><td>13</td><td><a href="#stored-procedures">Stored Procedures</a></td></tr>
+<tr><td>14</td><td><a href="#database-transactions">Database Transactions</a></td></tr>
+<tr><td>15</td><td><a href="#shadow-properties">Shadow Properties</a></td></tr>
+<tr><td>16</td><td><a href="#global-query-filters">Global Query Filters</a></td></tr>
+<tr><td>17</td><td><a href="#owned-entity-types">Owned Entity Types</a></td></tr>
+<tr><td>18</td><td><a href="#table-splitting">Table Splitting</a></td></tr>
+<tr><td>19</td><td><a href="#temporal-tables">Temporal Tables</a></td></tr>
+</tbody></table></div>
+<hr />
+<h3 id="lazy-loading-vs-eager-loading">Lazy Loading vs Eager Loading</h3>
+<h4 id="lazy-loading">Lazy Loading</h4>
+<ul>
+<li>Related data loaded on access</li>
+<li>Multiple database queries</li>
+<li>Can cause N+1 problem</li>
+<li>Use when: Related data rarely needed</li>
+</ul>
+<h4 id="eager-loading">Eager Loading</h4>
+<ul>
+<li>Related data loaded with main query</li>
+<li>Single database query (with joins)</li>
+<li>Uses <code>.Include()</code> and <code>.ThenInclude()</code></li>
+<li>Use when: Related data always needed</li>
+</ul>
+<h4 id="example">Example</h4>
+<pre><code>// Eager Loading
+var orders = context.Orders
+    .Include(o =&gt; o.Customer)
+    .ThenInclude(c =&gt; c.Address)
+    .ToList();
+
+// Lazy Loading (requires configuration)
+var order = context.Orders.First();
+var customer = order.Customer; // Loads on access</code></pre>
+<p><strong><a href="#table-of-contents">⬆ Back to Top</a></strong></p>
+<hr />
+<h3 id="ef-core-migrations">EF Core Migrations</h3>
+<p>Database schema version control and update mechanism.</p>
+<h4 id="commands">Commands</h4>
+<pre><code># Create migration
+dotnet ef migrations add InitialCreate
+
+# Update database
+dotnet ef database update
+
+# Remove last migration
+dotnet ef migrations remove
+
+# Generate SQL script
+dotnet ef migrations script</code></pre>
+<h4 id="how-it-works">How it works</h4>
+<ul>
+<li>Compares model with database</li>
+<li>Generates migration code</li>
+<li>Applies changes to database</li>
+<li>Maintains migration history</li>
+</ul>
+<p><strong><a href="#table-of-contents">⬆ Back to Top</a></strong></p>
+<hr />
+<h3 id="code-first-vs-db-first">Code First vs DB First</h3>
+<h4 id="code-first">Code First</h4>
+<ul>
+<li>Write C# classes first</li>
+<li>Generate database from code</li>
+<li>Full control over domain model</li>
+<li>Use migrations for schema changes</li>
+<li>Better for: New projects, domain-driven design</li>
+</ul>
+<h4 id="db-first">DB First</h4>
+<ul>
+<li>Database exists first</li>
+<li>Generate C# classes from database</li>
+<li>Scaffold using <code>dotnet ef dbcontext scaffold</code></li>
+<li>Use when: Legacy databases, database-first approach</li>
+</ul>
+<p><strong><a href="#table-of-contents">⬆ Back to Top</a></strong></p>
+<hr />
+<h3 id="what-is-ef-core-pros-cons">What is EF Core - Pros &amp; Cons</h3>
+<p><strong>EF Core:</strong> Object-Relational Mapper (ORM) for .NET</p>
+<h4 id="pros">Pros</h4>
+<ul>
+<li>Reduces boilerplate code</li>
+<li>LINQ support</li>
+<li>Change tracking</li>
+<li>Database provider agnostic</li>
+<li>Migrations support</li>
+<li>Cross-platform</li>
+</ul>
+<h4 id="cons">Cons</h4>
+<ul>
+<li>Performance overhead</li>
+<li>Complex queries can be inefficient</li>
+<li>Learning curve</li>
+<li>Generated SQL not always optimal</li>
+<li>Lazy loading pitfalls</li>
+</ul>
+<p><strong><a href="#table-of-contents">⬆ Back to Top</a></strong></p>
+<hr />
+<h3 id="firstordefault-vs-singleordefault">FirstOrDefault vs SingleOrDefault</h3>
+<h4 id="firstordefault">FirstOrDefault</h4>
+<ul>
+<li>Returns first element</li>
+<li>Returns null if empty</li>
+<li>Doesn't care if multiple exist</li>
+<li>Better performance</li>
+</ul>
+<h4 id="singleordefault">SingleOrDefault</h4>
+<ul>
+<li>Returns the only element</li>
+<li>Returns null if empty</li>
+<li>Throws exception if multiple exist</li>
+<li>Validates uniqueness</li>
+</ul>
+<h4 id="when-to-use">When to use</h4>
+<pre><code>// Use FirstOrDefault when you want any match
+var user = context.Users.FirstOrDefault(u =&gt; u.IsActive);
+
+// Use SingleOrDefault when expecting exactly one or none
+var user = context.Users.SingleOrDefault(u =&gt; u.Id == 123);</code></pre>
+<p><strong><a href="#table-of-contents">⬆ Back to Top</a></strong></p>
+<hr />
+<h3 id="find-vs-firstordefault">Find() vs FirstOrDefault()</h3>
+<h4 id="find">Find()</h4>
+<ul>
+<li>Searches by primary key only</li>
+<li>Checks local cache first</li>
+<li>Then queries database</li>
+<li>Faster for PK lookups</li>
+</ul>
+<h4 id="firstordefault">FirstOrDefault()</h4>
+<ul>
+<li>Searches by any condition</li>
+<li>Always queries database</li>
+<li>More flexible</li>
+<li>Returns first match</li>
+</ul>
+<h4 id="example">Example</h4>
+<pre><code>// Find by primary key
+var user = context.Users.Find(123);
+
+// Find by any property
+var user = context.Users.FirstOrDefault(u =&gt; u.Email == &quot;test@example.com&quot;);</code></pre>
+<p><strong><a href="#table-of-contents">⬆ Back to Top</a></strong></p>
+<hr />
+<h3 id="savechanges-vs-savechangesasync">SaveChanges() vs SaveChangesAsync()</h3>
+<h4 id="savechanges">SaveChanges()</h4>
+<ul>
+<li>Synchronous operation</li>
+<li>Blocks thread until complete</li>
+<li>Simple scenarios</li>
+</ul>
+<h4 id="savechangesasync">SaveChangesAsync()</h4>
+<ul>
+<li>Asynchronous operation</li>
+<li>Non-blocking</li>
+<li>Better performance</li>
+<li>Recommended for web applications</li>
+<li>Must use await</li>
+</ul>
+<p><strong><a href="#table-of-contents">⬆ Back to Top</a></strong></p>
+<hr />
+<h3 id="navigation-properties">Navigation Properties</h3>
+<p>Properties that navigate between related entities.</p>
+<h4 id="types">Types</h4>
+<ul>
+<li><strong>Reference Navigation:</strong> Single related entity</li>
+<li><strong>Collection Navigation:</strong> Multiple related entities</li>
+</ul>
+<h4 id="example">Example</h4>
+<pre><code>public class Order {
+    public int Id { get; set; }
+    public int CustomerId { get; set; }
+    
+    // Navigation properties
+    public Customer Customer { get; set; }  // Reference
+    public ICollection&lt;OrderItem&gt; OrderItems { get; set; }  // Collection
+}</code></pre>
+<p><strong><a href="#table-of-contents">⬆ Back to Top</a></strong></p>
+<hr />
+<h3 id="asnotracking-vs-astracking">AsNoTracking() vs AsTracking()</h3>
+<h4 id="asnotracking">AsNoTracking()</h4>
+<ul>
+<li>Disables change tracking</li>
+<li>Read-only queries</li>
+<li>Better performance</li>
+<li>Cannot update entities</li>
+<li>Use for: Display data, reports</li>
+</ul>
+<h4 id="astracking">AsTracking()</h4>
+<ul>
+<li>Default behavior</li>
+<li>Enables change tracking</li>
+<li>Can update entities</li>
+<li>More memory usage</li>
+<li>Use for: CRUD operations</li>
+</ul>
+<p><strong><a href="#table-of-contents">⬆ Back to Top</a></strong></p>
+<hr />
+<h3 id="indexes-in-ef-core">Indexes in EF Core</h3>
+<p>Indexes improve query performance by creating database indexes.</p>
+<h4 id="example">Example</h4>
+<pre><code>protected override void OnModelCreating(ModelBuilder modelBuilder) {
+    modelBuilder.Entity&lt;User&gt;()
+        .HasIndex(u =&gt; u.Email)
+        .IsUnique();
+    
+    // Composite index
+    modelBuilder.Entity&lt;Order&gt;()
+        .HasIndex(o =&gt; new { o.CustomerId, o.OrderDate });
+}</code></pre>
+<p><strong><a href="#table-of-contents">⬆ Back to Top</a></strong></p>
+<hr />
+<h3 id="repository-pattern">Repository Pattern</h3>
+<p>Design pattern that abstracts data access logic.</p>
+<h4 id="benefits">Benefits</h4>
+<ul>
+<li>Separation of concerns</li>
+<li>Testability</li>
+<li>Centralized data logic</li>
+<li>Easier to switch data sources</li>
+</ul>
+<h4 id="example">Example</h4>
+<pre><code>public interface IRepository&lt;T&gt; {
+    Task&lt;T&gt; GetByIdAsync(int id);
+    Task&lt;IEnumerable&lt;T&gt;&gt; GetAllAsync();
+    Task AddAsync(T entity);
+    Task UpdateAsync(T entity);
+    Task DeleteAsync(int id);
+}
+
+public class Repository&lt;T&gt; : IRepository&lt;T&gt; where T : class {
+    private readonly DbContext _context;
+    private readonly DbSet&lt;T&gt; _dbSet;
+    
+    public Repository(DbContext context) {
+        _context = context;
+        _dbSet = context.Set&lt;T&gt;();
+    }
+    // Implementation...
+}</code></pre>
+<p><strong><a href="#table-of-contents">⬆ Back to Top</a></strong></p>
+<hr />
+<h3 id="raw-sql-queries">Raw SQL Queries</h3>
+<p>Execute raw SQL queries in Entity Framework Core.</p>
+<h4 id="fromsqlraw">FromSqlRaw</h4>
+<p>Execute raw SQL SELECT statements.</p>
+<pre><code>var users = context.Users
+    .FromSqlRaw(&quot;SELECT * FROM Users WHERE Age &gt; {0}&quot;, 18)
+    .ToList();</code></pre>
+<h4 id="fromsqlinterpolated">FromSqlInterpolated</h4>
+<p>Safer alternative using string interpolation.</p>
+<pre><code>int minAge = 18;
+var users = context.Users
+    .FromSqlInterpolated($&quot;SELECT * FROM Users WHERE Age &gt; {minAge}&quot;)
+    .ToList();</code></pre>
+<h4 id="combining-with-linq">Combining with LINQ</h4>
+<pre><code>var users = context.Users
+    .FromSqlRaw(&quot;SELECT * FROM Users WHERE IsActive = 1&quot;)
+    .Where(u =&gt; u.Age &gt; 18)
+    .OrderBy(u =&gt; u.Name)
+    .ToList();</code></pre>
+<h4 id="executesqlraw">ExecuteSqlRaw</h4>
+<p>Execute non-query SQL (INSERT, UPDATE, DELETE).</p>
+<pre><code>int rowsAffected = context.Database
+    .ExecuteSqlRaw(&quot;UPDATE Users SET IsActive = 1 WHERE Age &gt; {0}&quot;, 18);</code></pre>
+<h4 id="executesqlinterpolated">ExecuteSqlInterpolated</h4>
+<pre><code>int minAge = 18;
+int rowsAffected = context.Database
+    .ExecuteSqlInterpolated($&quot;UPDATE Users SET IsActive = 1 WHERE Age &gt; {minAge}&quot;);</code></pre>
+<h4 id="stored-procedures-simple">Stored Procedures (Simple)</h4>
+<pre><code>var users = context.Users
+    .FromSqlRaw(&quot;EXEC GetActiveUsers&quot;)
+    .ToList();</code></pre>
+<h4 id="with-parameters">With Parameters</h4>
+<pre><code>var parameter = new SqlParameter(&quot;@age&quot;, 18);
+var users = context.Users
+    .FromSqlRaw(&quot;EXEC GetUsersByAge @age&quot;, parameter)
+    .ToList();</code></pre>
+<h4 id="sqlquery-ef-core-7-0">SqlQuery (EF Core 7.0+)</h4>
+<p>For queries that don't return entity types.</p>
+<pre><code>var results = context.Database
+    .SqlQuery&lt;UserStatistics&gt;($&quot;SELECT Name, COUNT(*) as Count FROM Users GROUP BY Name&quot;)
+    .ToList();</code></pre>
+<h4 id="limitations">Limitations</h4>
+<ul>
+<li>SELECT must return all properties of entity</li>
+<li>Cannot use computed columns</li>
+<li>Table name in query must match entity mapping</li>
+<li>Limited LINQ composition</li>
+</ul>
+<h4 id="best-practices">Best Practices</h4>
+<ul>
+<li>Use parameterized queries to prevent SQL injection</li>
+<li>Prefer LINQ when possible</li>
+<li>Use FromSqlInterpolated over FromSqlRaw</li>
+<li>Only use raw SQL for complex queries not supported by LINQ</li>
+</ul>
+<p><strong><a href="#table-of-contents">⬆ Back to Top</a></strong></p>
+<hr />
+<h3 id="stored-procedures">Stored Procedures</h3>
+<p>Working with stored procedures in Entity Framework Core.</p>
+<h4 id="calling-stored-procedures">Calling Stored Procedures</h4>
+<h5 id="simple-call">Simple Call</h5>
+<pre><code>var users = context.Users
+    .FromSqlRaw(&quot;EXEC GetAllUsers&quot;)
+    .ToList();</code></pre>
+<h5 id="with-parameters">With Parameters</h5>
+<pre><code>var ageParam = new SqlParameter(&quot;@MinAge&quot;, 18);
+var users = context.Users
+    .FromSqlRaw(&quot;EXEC GetUsersByAge @MinAge&quot;, ageParam)
+    .ToList();</code></pre>
+<h5 id="output-parameters">Output Parameters</h5>
+<pre><code>var countParam = new SqlParameter {
+    ParameterName = &quot;@Count&quot;,
+    SqlDbType = SqlDbType.Int,
+    Direction = ParameterDirection.Output
+};
+
+context.Database.ExecuteSqlRaw(
+    &quot;EXEC GetUserCount @Count OUTPUT&quot;, countParam);
+
+int userCount = (int)countParam.Value;</code></pre>
+<h4 id="return-values">Return Values</h4>
+<pre><code>var returnParam = new SqlParameter {
+    ParameterName = &quot;@ReturnValue&quot;,
+    SqlDbType = SqlDbType.Int,
+    Direction = ParameterDirection.ReturnValue
+};
+
+context.Database.ExecuteSqlRaw(
+    &quot;EXEC @ReturnValue = CheckUserExists @UserId&quot;, 
+    returnParam, 
+    new SqlParameter(&quot;@UserId&quot;, userId));
+
+int returnValue = (int)returnParam.Value;</code></pre>
+<h4 id="non-entity-results">Non-Entity Results</h4>
+<pre><code>public class UserStatistics {
+    public string Name { get; set; }
+    public int Count { get; set; }
+}
+
+var stats = context.Database
+    .SqlQuery&lt;UserStatistics&gt;($&quot;EXEC GetUserStatistics&quot;)
+    .ToList();</code></pre>
+<h4 id="multiple-result-sets">Multiple Result Sets</h4>
+<pre><code>using (var command = context.Database.GetDbConnection().CreateCommand()) {
+    command.CommandText = &quot;EXEC GetMultipleResults&quot;;
+    context.Database.OpenConnection();
+    
+    using (var reader = command.ExecuteReader()) {
+        var users = new List&lt;User&gt;();
+        while (reader.Read()) {
+            users.Add(new User {
+                Id = reader.GetInt32(0),
+                Name = reader.GetString(1)
+            });
+        }
+        
+        reader.NextResult();
+        
+        var orders = new List&lt;Order&gt;();
+        while (reader.Read()) {
+            orders.Add(new Order {
+                Id = reader.GetInt32(0),
+                Total = reader.GetDecimal(1)
+            });
+        }
+    }
+}</code></pre>
+<h4 id="mapping-to-dbcontext">Mapping to DbContext</h4>
+<pre><code>protected override void OnModelCreating(ModelBuilder modelBuilder) {
+    modelBuilder.Entity&lt;User&gt;()
+        .ToStoredProcedure(&quot;GetUsers&quot;);
+}</code></pre>
+<h4 id="insert-update-delete-procedures-ef-core-7-0">Insert/Update/Delete Procedures (EF Core 7.0+)</h4>
+<pre><code>protected override void OnModelCreating(ModelBuilder modelBuilder) {
+    modelBuilder.Entity&lt;User&gt;()
+        .InsertUsingStoredProcedure(&quot;sp_InsertUser&quot;, spBuilder =&gt; {
+            spBuilder.HasParameter(u =&gt; u.Name);
+            spBuilder.HasParameter(u =&gt; u.Email);
+            spBuilder.HasResultColumn(u =&gt; u.Id);
+        })
+        .UpdateUsingStoredProcedure(&quot;sp_UpdateUser&quot;, spBuilder =&gt; {
+            spBuilder.HasParameter(u =&gt; u.Id);
+            spBuilder.HasParameter(u =&gt; u.Name);
+            spBuilder.HasParameter(u =&gt; u.Email);
+        })
+        .DeleteUsingStoredProcedure(&quot;sp_DeleteUser&quot;, spBuilder =&gt; {
+            spBuilder.HasParameter(u =&gt; u.Id);
+        });
+}</code></pre>
+<h4 id="best-practices">Best Practices</h4>
+<ul>
+<li>Use parameterized queries</li>
+<li>Handle NULL values properly</li>
+<li>Close connections explicitly when using manual connections</li>
+<li>Consider performance vs maintainability</li>
+<li>Document stored procedure contracts</li>
+</ul>
+<p><strong><a href="#table-of-contents">⬆ Back to Top</a></strong></p>
+<hr />
+<h3 id="database-transactions">Database Transactions</h3>
+<p>Managing transactions in Entity Framework Core.</p>
+<h4 id="implicit-transactions">Implicit Transactions</h4>
+<p>SaveChanges() automatically uses a transaction.</p>
+<pre><code>// All changes in one transaction
+context.Users.Add(new User { Name = &quot;John&quot; });
+context.Orders.Add(new Order { Total = 100 });
+context.SaveChanges(); // Both succeed or both fail</code></pre>
+<h4 id="explicit-transactions">Explicit Transactions</h4>
+<h5 id="basic-transaction">Basic Transaction</h5>
+<pre><code>using (var transaction = context.Database.BeginTransaction()) {
+    try {
+        context.Users.Add(new User { Name = &quot;John&quot; });
+        context.SaveChanges();
+        
+        context.Orders.Add(new Order { UserId = user.Id });
+        context.SaveChanges();
+        
+        transaction.Commit();
+    }
+    catch {
+        transaction.Rollback();
+        throw;
+    }
+}</code></pre>
+<h5 id="using-statement-recommended">Using Statement (Recommended)</h5>
+<pre><code>using var transaction = context.Database.BeginTransaction();
+
+context.Users.Add(new User { Name = &quot;John&quot; });
+context.SaveChanges();
+
+context.Orders.Add(new Order { UserId = user.Id });
+context.SaveChanges();
+
+transaction.Commit();</code></pre>
+<h4 id="async-transactions">Async Transactions</h4>
+<pre><code>await using var transaction = await context.Database.BeginTransactionAsync();
+
+context.Users.Add(new User { Name = &quot;John&quot; });
+await context.SaveChangesAsync();
+
+context.Orders.Add(new Order { UserId = user.Id });
+await context.SaveChangesAsync();
+
+await transaction.CommitAsync();</code></pre>
+<h4 id="multiple-contexts">Multiple Contexts</h4>
+<pre><code>using var transaction = context1.Database.BeginTransaction();
+
+context1.Users.Add(new User { Name = &quot;John&quot; });
+context1.SaveChanges();
+
+// Share transaction with another context
+context2.Database.UseTransaction(transaction.GetDbTransaction());
+context2.Orders.Add(new Order());
+context2.SaveChanges();
+
+transaction.Commit();</code></pre>
+<h4 id="savepoints">Savepoints</h4>
+<pre><code>using var transaction = context.Database.BeginTransaction();
+
+context.Users.Add(new User { Name = &quot;John&quot; });
+context.SaveChanges();
+
+transaction.CreateSavepoint(&quot;BeforeOrders&quot;);
+
+try {
+    context.Orders.Add(new Order());
+    context.SaveChanges();
+}
+catch {
+    transaction.RollbackToSavepoint(&quot;BeforeOrders&quot;);
+}
+
+transaction.Commit();</code></pre>
+<h4 id="isolation-levels">Isolation Levels</h4>
+<pre><code>using var transaction = context.Database.BeginTransaction(
+    IsolationLevel.ReadCommitted);
+
+// Transaction operations
+context.SaveChanges();
+
+transaction.Commit();</code></pre>
+<h5 id="isolation-levels">Isolation Levels</h5>
+<ul>
+<li><strong>ReadUncommitted</strong> - Dirty reads allowed</li>
+<li><strong>ReadCommitted</strong> - Default, no dirty reads</li>
+<li><strong>RepeatableRead</strong> - No phantom reads</li>
+<li><strong>Serializable</strong> - Highest isolation, lowest concurrency</li>
+<li><strong>Snapshot</strong> - Uses versioning</li>
+</ul>
+<h4 id="executionstrategy">ExecutionStrategy</h4>
+<p>Retry logic for transient failures.</p>
+<pre><code>var strategy = context.Database.CreateExecutionStrategy();
+
+strategy.Execute(() =&gt; {
+    using var transaction = context.Database.BeginTransaction();
+    
+    context.Users.Add(new User());
+    context.SaveChanges();
+    
+    context.Orders.Add(new Order());
+    context.SaveChanges();
+    
+    transaction.Commit();
+});</code></pre>
+<h4 id="ambient-transactions-transactionscope">Ambient Transactions (TransactionScope)</h4>
+<pre><code>using (var scope = new TransactionScope()) {
+    context.Users.Add(new User { Name = &quot;John&quot; });
+    context.SaveChanges();
+    
+    // Other operations, even non-EF
+    
+    scope.Complete(); // Commit
+}</code></pre>
+<h4 id="best-practices">Best Practices</h4>
+<ul>
+<li>Keep transactions short</li>
+<li>Avoid user interaction during transactions</li>
+<li>Handle exceptions properly</li>
+<li>Use appropriate isolation level</li>
+<li>Consider performance impact</li>
+<li>Don't nest transactions unnecessarily</li>
+</ul>
+<p><strong><a href="#table-of-contents">⬆ Back to Top</a></strong></p>
+<hr />
+<h3 id="shadow-properties">Shadow Properties</h3>
+<p>Properties that exist in the EF model but not in the entity class.</p>
+<h4 id="why-use-shadow-properties">Why Use Shadow Properties?</h4>
+<ul>
+<li>Foreign keys without navigation properties</li>
+<li>Audit fields (CreatedDate, UpdatedDate)</li>
+<li>Row version / concurrency tokens</li>
+<li>Soft delete flags</li>
+<li>Keep entity classes clean</li>
+</ul>
+<h4 id="creating-shadow-properties">Creating Shadow Properties</h4>
+<h5 id="using-fluent-api">Using Fluent API</h5>
+<pre><code>protected override void OnModelCreating(ModelBuilder modelBuilder) {
+    modelBuilder.Entity&lt;User&gt;()
+        .Property&lt;DateTime&gt;(&quot;CreatedDate&quot;);
+    
+    modelBuilder.Entity&lt;User&gt;()
+        .Property&lt;DateTime&gt;(&quot;UpdatedDate&quot;);
+    
+    modelBuilder.Entity&lt;User&gt;()
+        .Property&lt;bool&gt;(&quot;IsDeleted&quot;);
+}</code></pre>
+<h4 id="accessing-shadow-properties">Accessing Shadow Properties</h4>
+<h5 id="setting-values">Setting Values</h5>
+<pre><code>var user = new User { Name = &quot;John&quot; };
+context.Entry(user).Property(&quot;CreatedDate&quot;).CurrentValue = DateTime.UtcNow;
+context.Entry(user).Property(&quot;UpdatedDate&quot;).CurrentValue = DateTime.UtcNow;
+context.Entry(user).Property(&quot;IsDeleted&quot;).CurrentValue = false;
+
+context.SaveChanges();</code></pre>
+<h5 id="reading-values">Reading Values</h5>
+<pre><code>var user = context.Users.First();
+var createdDate = context.Entry(user).Property(&quot;CreatedDate&quot;).CurrentValue;
+var isDeleted = (bool)context.Entry(user).Property(&quot;IsDeleted&quot;).CurrentValue;</code></pre>
+<h4 id="querying-shadow-properties">Querying Shadow Properties</h4>
+<h5 id="using-ef-property">Using EF.Property</h5>
+<pre><code>var users = context.Users
+    .Where(u =&gt; EF.Property&lt;bool&gt;(u, &quot;IsDeleted&quot;) == false)
+    .ToList();
+
+var recentUsers = context.Users
+    .Where(u =&gt; EF.Property&lt;DateTime&gt;(u, &quot;CreatedDate&quot;) &gt; DateTime.UtcNow.AddDays(-7))
+    .ToList();</code></pre>
+<h5 id="ordering">Ordering</h5>
+<pre><code>var users = context.Users
+    .OrderBy(u =&gt; EF.Property&lt;DateTime&gt;(u, &quot;CreatedDate&quot;))
+    .ToList();</code></pre>
+<h4 id="auto-setting-shadow-properties">Auto-Setting Shadow Properties</h4>
+<h5 id="using-savechanges-override">Using SaveChanges Override</h5>
+<pre><code>public override int SaveChanges() {
+    var entries = ChangeTracker.Entries()
+        .Where(e =&gt; e.State == EntityState.Added || e.State == EntityState.Modified);
+    
+    foreach (var entry in entries) {
+        entry.Property(&quot;UpdatedDate&quot;).CurrentValue = DateTime.UtcNow;
+        
+        if (entry.State == EntityState.Added) {
+            entry.Property(&quot;CreatedDate&quot;).CurrentValue = DateTime.UtcNow;
+        }
+    }
+    
+    return base.SaveChanges();
+}</code></pre>
+<h4 id="soft-delete-with-shadow-properties">Soft Delete with Shadow Properties</h4>
+<pre><code>protected override void OnModelCreating(ModelBuilder modelBuilder) {
+    modelBuilder.Entity&lt;User&gt;()
+        .Property&lt;bool&gt;(&quot;IsDeleted&quot;);
+    
+    // Global query filter
+    modelBuilder.Entity&lt;User&gt;()
+        .HasQueryFilter(u =&gt; !EF.Property&lt;bool&gt;(u, &quot;IsDeleted&quot;));
+}
+
+// Soft delete implementation
+public void SoftDelete(User user) {
+    context.Entry(user).Property(&quot;IsDeleted&quot;).CurrentValue = true;
+    context.SaveChanges();
+}</code></pre>
+<h4 id="foreign-keys-as-shadow-properties">Foreign Keys as Shadow Properties</h4>
+<pre><code>protected override void OnModelCreating(ModelBuilder modelBuilder) {
+    modelBuilder.Entity&lt;Order&gt;()
+        .Property&lt;int&gt;(&quot;CustomerId&quot;);
+    
+    modelBuilder.Entity&lt;Order&gt;()
+        .HasOne&lt;Customer&gt;()
+        .WithMany()
+        .HasForeignKey(&quot;CustomerId&quot;);
+}</code></pre>
+<h4 id="indexing-shadow-properties">Indexing Shadow Properties</h4>
+<pre><code>protected override void OnModelCreating(ModelBuilder modelBuilder) {
+    modelBuilder.Entity&lt;User&gt;()
+        .Property&lt;DateTime&gt;(&quot;CreatedDate&quot;);
+    
+    modelBuilder.Entity&lt;User&gt;()
+        .HasIndex(&quot;CreatedDate&quot;);
+}</code></pre>
+<h4 id="best-practices">Best Practices</h4>
+<ul>
+<li>Use for infrastructure concerns (audit, soft delete)</li>
+<li>Don't overuse - consider if property should be explicit</li>
+<li>Document shadow properties well</li>
+<li>Use meaningful names</li>
+<li>Consider using base classes for common shadow properties</li>
+</ul>
+<p><strong><a href="#table-of-contents">⬆ Back to Top</a></strong></p>
+<hr />
+<h3 id="global-query-filters">Global Query Filters</h3>
+<p>Apply filters automatically to all queries for an entity type.</p>
+<h4 id="purpose">Purpose</h4>
+<ul>
+<li>Soft delete (filter deleted records)</li>
+<li>Multi-tenancy (filter by tenant)</li>
+<li>Security (filter by user permissions)</li>
+<li>Active/inactive records</li>
+</ul>
+<h4 id="basic-setup">Basic Setup</h4>
+<pre><code>protected override void OnModelCreating(ModelBuilder modelBuilder) {
+    modelBuilder.Entity&lt;User&gt;()
+        .HasQueryFilter(u =&gt; !u.IsDeleted);
+}
+
+// Now all queries automatically filter deleted users
+var users = context.Users.ToList(); // Only active users</code></pre>
+<h4 id="multi-tenancy-filter">Multi-Tenancy Filter</h4>
+<pre><code>public class ApplicationDbContext : DbContext {
+    public int CurrentTenantId { get; set; }
+    
+    protected override void OnModelCreating(ModelBuilder modelBuilder) {
+        modelBuilder.Entity&lt;Order&gt;()
+            .HasQueryFilter(o =&gt; o.TenantId == CurrentTenantId);
+    }
+}
+
+// Usage
+context.CurrentTenantId = 123;
+var orders = context.Orders.ToList(); // Only orders for tenant 123</code></pre>
+<h4 id="multiple-filters">Multiple Filters</h4>
+<p>Only one filter per entity, but can combine conditions.</p>
+<pre><code>protected override void OnModelCreating(ModelBuilder modelBuilder) {
+    modelBuilder.Entity&lt;User&gt;()
+        .HasQueryFilter(u =&gt; !u.IsDeleted &amp;&amp; u.IsActive);
+}</code></pre>
+<h4 id="complex-filters">Complex Filters</h4>
+<pre><code>protected override void OnModelCreating(ModelBuilder modelBuilder) {
+    modelBuilder.Entity&lt;Order&gt;()
+        .HasQueryFilter(o =&gt; 
+            o.TenantId == CurrentTenantId &amp;&amp; 
+            !o.IsDeleted &amp;&amp; 
+            (o.Status == OrderStatus.Active || o.Status == OrderStatus.Pending));
+}</code></pre>
+<h4 id="ignoring-filters">Ignoring Filters</h4>
+<h5 id="ignore-for-specific-query">Ignore for Specific Query</h5>
+<pre><code>// Include deleted users
+var allUsers = context.Users
+    .IgnoreQueryFilters()
+    .ToList();</code></pre>
+<h5 id="ignore-in-related-entities">Ignore in Related Entities</h5>
+<pre><code>var orders = context.Orders
+    .Include(o =&gt; o.User)
+    .IgnoreQueryFilters() // Ignores filters on both Orders and Users
+    .ToList();</code></pre>
+<h4 id="filters-with-navigation-properties">Filters with Navigation Properties</h4>
+<pre><code>protected override void OnModelCreating(ModelBuilder modelBuilder) {
+    modelBuilder.Entity&lt;Order&gt;()
+        .HasQueryFilter(o =&gt; !o.IsDeleted);
+    
+    modelBuilder.Entity&lt;User&gt;()
+        .HasQueryFilter(u =&gt; !u.IsDeleted);
+}
+
+// Both filters applied automatically
+var orders = context.Orders
+    .Include(o =&gt; o.User) // User filter also applied
+    .ToList();</code></pre>
+<h4 id="dynamic-filters">Dynamic Filters</h4>
+<pre><code>public class ApplicationDbContext : DbContext {
+    public bool IncludeDeletedRecords { get; set; }
+    
+    protected override void OnModelCreating(ModelBuilder modelBuilder) {
+        modelBuilder.Entity&lt;User&gt;()
+            .HasQueryFilter(u =&gt; IncludeDeletedRecords || !u.IsDeleted);
+    }
+}
+
+// Usage
+context.IncludeDeletedRecords = true;
+var allUsers = context.Users.ToList();
+
+context.IncludeDeletedRecords = false;
+var activeUsers = context.Users.ToList();</code></pre>
+<h4 id="soft-delete-pattern">Soft Delete Pattern</h4>
+<pre><code>// Entity
+public class BaseEntity {
+    public bool IsDeleted { get; set; }
+    public DateTime? DeletedDate { get; set; }
+}
+
+public class User : BaseEntity {
+    public int Id { get; set; }
+    public string Name { get; set; }
+}
+
+// DbContext
+protected override void OnModelCreating(ModelBuilder modelBuilder) {
+    foreach (var entityType in modelBuilder.Model.GetEntityTypes()) {
+        if (typeof(BaseEntity).IsAssignableFrom(entityType.ClrType)) {
+            modelBuilder.Entity(entityType.ClrType)
+                .HasQueryFilter(GetSoftDeleteFilter(entityType.ClrType));
+        }
+    }
+}
+
+private LambdaExpression GetSoftDeleteFilter(Type entityType) {
+    var parameter = Expression.Parameter(entityType, &quot;e&quot;);
+    var property = Expression.Property(parameter, &quot;IsDeleted&quot;);
+    var condition = Expression.Equal(property, Expression.Constant(false));
+    return Expression.Lambda(condition, parameter);
+}</code></pre>
+<h4 id="best-practices">Best Practices</h4>
+<ul>
+<li>Use for cross-cutting concerns</li>
+<li>Document filters clearly</li>
+<li>Test with and without filters</li>
+<li>Be careful with navigation properties</li>
+<li>Consider performance impact</li>
+<li>Don't use for business logic filters</li>
+</ul>
+<p><strong><a href="#table-of-contents">⬆ Back to Top</a></strong></p>
+<hr />
+<h3 id="owned-entity-types">Owned Entity Types</h3>
+<p>Entity types that can only exist as part of another entity.</p>
+<h4 id="purpose">Purpose</h4>
+<ul>
+<li>Value objects in DDD</li>
+<li>Address, Money, DateRange types</li>
+<li>Complex types without identity</li>
+<li>Always loaded with owner</li>
+</ul>
+<h4 id="basic-configuration">Basic Configuration</h4>
+<pre><code>public class Order {
+    public int Id { get; set; }
+    public Address ShippingAddress { get; set; }
+}
+
+public class Address {
+    public string Street { get; set; }
+    public string City { get; set; }
+    public string ZipCode { get; set; }
+}
+
+protected override void OnModelCreating(ModelBuilder modelBuilder) {
+    modelBuilder.Entity&lt;Order&gt;()
+        .OwnsOne(o =&gt; o.ShippingAddress);
+}</code></pre>
+<h4 id="data-annotation">Data Annotation</h4>
+<pre><code>public class Order {
+    public int Id { get; set; }
+    
+    [Owned]
+    public Address ShippingAddress { get; set; }
+}</code></pre>
+<h4 id="multiple-owned-types">Multiple Owned Types</h4>
+<pre><code>public class Order {
+    public int Id { get; set; }
+    public Address ShippingAddress { get; set; }
+    public Address BillingAddress { get; set; }
+}
+
+protected override void OnModelCreating(ModelBuilder modelBuilder) {
+    modelBuilder.Entity&lt;Order&gt;()
+        .OwnsOne(o =&gt; o.ShippingAddress);
+    
+    modelBuilder.Entity&lt;Order&gt;()
+        .OwnsOne(o =&gt; o.BillingAddress);
+}</code></pre>
+<h4 id="nested-owned-types">Nested Owned Types</h4>
+<pre><code>public class Order {
+    public int Id { get; set; }
+    public Customer Customer { get; set; }
+}
+
+public class Customer {
+    public string Name { get; set; }
+    public Address Address { get; set; }
+}
+
+public class Address {
+    public string Street { get; set; }
+    public string City { get; set; }
+}
+
+protected override void OnModelCreating(ModelBuilder modelBuilder) {
+    modelBuilder.Entity&lt;Order&gt;()
+        .OwnsOne(o =&gt; o.Customer, customer =&gt; {
+            customer.OwnsOne(c =&gt; c.Address);
+        });
+}</code></pre>
+<h4 id="collection-of-owned-types">Collection of Owned Types</h4>
+<pre><code>public class Order {
+    public int Id { get; set; }
+    public List&lt;OrderItem&gt; Items { get; set; }
+}
+
+public class OrderItem {
+    public string ProductName { get; set; }
+    public int Quantity { get; set; }
+    public decimal Price { get; set; }
+}
+
+protected override void OnModelCreating(ModelBuilder modelBuilder) {
+    modelBuilder.Entity&lt;Order&gt;()
+        .OwnsMany(o =&gt; o.Items);
+}</code></pre>
+<h4 id="table-mapping">Table Mapping</h4>
+<h5 id="same-table-default">Same Table (Default)</h5>
+<pre><code>modelBuilder.Entity&lt;Order&gt;()
+    .OwnsOne(o =&gt; o.ShippingAddress);
+
+// Creates columns: ShippingAddress_Street, ShippingAddress_City, etc.</code></pre>
+<h5 id="separate-table">Separate Table</h5>
+<pre><code>modelBuilder.Entity&lt;Order&gt;()
+    .OwnsOne(o =&gt; o.ShippingAddress, sa =&gt; {
+        sa.ToTable(&quot;ShippingAddresses&quot;);
+    });</code></pre>
+<h4 id="custom-column-names">Custom Column Names</h4>
+<pre><code>modelBuilder.Entity&lt;Order&gt;()
+    .OwnsOne(o =&gt; o.ShippingAddress, sa =&gt; {
+        sa.Property(a =&gt; a.Street).HasColumnName(&quot;Shipping_Street&quot;);
+        sa.Property(a =&gt; a.City).HasColumnName(&quot;Shipping_City&quot;);
+    });</code></pre>
+<h4 id="configuring-owned-type-globally">Configuring Owned Type Globally</h4>
+<pre><code>modelBuilder.Owned&lt;Address&gt;();
+
+// Now Address is always treated as owned
+public class Order {
+    public Address ShippingAddress { get; set; }
+    public Address BillingAddress { get; set; }
+}</code></pre>
+<h4 id="querying-owned-types">Querying Owned Types</h4>
+<pre><code>// Automatically included
+var orders = context.Orders.ToList();
+// ShippingAddress is loaded
+
+// Query by owned property
+var orders = context.Orders
+    .Where(o =&gt; o.ShippingAddress.City == &quot;New York&quot;)
+    .ToList();</code></pre>
+<h4 id="owned-vs-regular-relationships">Owned vs Regular Relationships</h4>
+<p><strong>Owned Types:</strong></p>
+<ul>
+<li>No identity (no primary key)</li>
+<li>Always loaded with owner</li>
+<li>Can't be shared between owners</li>
+<li>Deleted when owner deleted</li>
+</ul>
+<p><strong>Regular Relationships:</strong></p>
+<ul>
+<li>Have their own identity</li>
+<li>Can be loaded separately</li>
+<li>Can be shared</li>
+<li>Independent lifecycle</li>
+</ul>
+<h4 id="best-practices">Best Practices</h4>
+<ul>
+<li>Use for value objects</li>
+<li>Keep owned types simple</li>
+<li>Avoid deep nesting</li>
+<li>Consider separate tables for collections</li>
+<li>Document ownership relationships</li>
+</ul>
+<p><strong><a href="#table-of-contents">⬆ Back to Top</a></strong></p>
+<hr />
+<h3 id="table-splitting">Table Splitting</h3>
+<p>Map multiple entity types to a single database table.</p>
+<h4 id="purpose">Purpose</h4>
+<ul>
+<li>Separate entity concerns while using same table</li>
+<li>Performance optimization</li>
+<li>Legacy database support</li>
+<li>Vertical partitioning of entities</li>
+</ul>
+<h4 id="basic-configuration">Basic Configuration</h4>
+<pre><code>public class Order {
+    public int Id { get; set; }
+    public string CustomerName { get; set; }
+    public DateTime OrderDate { get; set; }
+    
+    public OrderDetails Details { get; set; }
+}
+
+public class OrderDetails {
+    public int Id { get; set; }
+    public string Notes { get; set; }
+    public string InternalComments { get; set; }
+}
+
+protected override void OnModelCreating(ModelBuilder modelBuilder) {
+    modelBuilder.Entity&lt;Order&gt;()
+        .ToTable(&quot;Orders&quot;);
+    
+    modelBuilder.Entity&lt;OrderDetails&gt;()
+        .ToTable(&quot;Orders&quot;);
+    
+    modelBuilder.Entity&lt;Order&gt;()
+        .HasOne(o =&gt; o.Details)
+        .WithOne()
+        .HasForeignKey&lt;OrderDetails&gt;(d =&gt; d.Id);
+}</code></pre>
+<h4 id="required-vs-optional">Required vs Optional</h4>
+<h5 id="both-required">Both Required</h5>
+<pre><code>modelBuilder.Entity&lt;Order&gt;()
+    .HasOne(o =&gt; o.Details)
+    .WithOne()
+    .HasForeignKey&lt;OrderDetails&gt;(d =&gt; d.Id)
+    .IsRequired();</code></pre>
+<h5 id="optional-dependent">Optional Dependent</h5>
+<pre><code>modelBuilder.Entity&lt;Order&gt;()
+    .HasOne(o =&gt; o.Details)
+    .WithOne()
+    .HasForeignKey&lt;OrderDetails&gt;(d =&gt; d.Id)
+    .IsRequired(false);</code></pre>
+<h4 id="querying-split-tables">Querying Split Tables</h4>
+<pre><code>// Load both
+var orders = context.Orders
+    .Include(o =&gt; o.Details)
+    .ToList();
+
+// Load only Order
+var orders = context.Orders.ToList();
+// Details not loaded
+
+// Query by Details property
+var orders = context.Orders
+    .Where(o =&gt; o.Details.Notes.Contains(&quot;urgent&quot;))
+    .ToList();</code></pre>
+<h4 id="complex-example">Complex Example</h4>
+<pre><code>public class Person {
+    public int Id { get; set; }
+    public string Name { get; set; }
+    
+    public PersonContactInfo ContactInfo { get; set; }
+    public PersonAddress Address { get; set; }
+}
+
+public class PersonContactInfo {
+    public int Id { get; set; }
+    public string Email { get; set; }
+    public string Phone { get; set; }
+}
+
+public class PersonAddress {
+    public int Id { get; set; }
+    public string Street { get; set; }
+    public string City { get; set; }
+    public string ZipCode { get; set; }
+}
+
+protected override void OnModelCreating(ModelBuilder modelBuilder) {
+    // All use the same table
+    modelBuilder.Entity&lt;Person&gt;().ToTable(&quot;People&quot;);
+    modelBuilder.Entity&lt;PersonContactInfo&gt;().ToTable(&quot;People&quot;);
+    modelBuilder.Entity&lt;PersonAddress&gt;().ToTable(&quot;People&quot;);
+    
+    // Configure relationships
+    modelBuilder.Entity&lt;Person&gt;()
+        .HasOne(p =&gt; p.ContactInfo)
+        .WithOne()
+        .HasForeignKey&lt;PersonContactInfo&gt;(c =&gt; c.Id);
+    
+    modelBuilder.Entity&lt;Person&gt;()
+        .HasOne(p =&gt; p.Address)
+        .WithOne()
+        .HasForeignKey&lt;PersonAddress&gt;(a =&gt; a.Id);
+}</code></pre>
+<h4 id="owned-types-alternative">Owned Types Alternative</h4>
+<p>Table splitting is similar to owned types:</p>
+<pre><code>// Using owned types (often simpler)
+modelBuilder.Entity&lt;Order&gt;()
+    .OwnsOne(o =&gt; o.Details);</code></pre>
+<h4 id="use-cases">Use Cases</h4>
+<ul>
+<li>Separation of concerns</li>
+<li>Loading optimization (load parts on demand)</li>
+<li>Security (separate sensitive data)</li>
+<li>Legacy database compatibility</li>
+</ul>
+<h4 id="table-splitting-vs-owned-types">Table Splitting vs Owned Types</h4>
+<p><strong>Table Splitting:</strong></p>
+<ul>
+<li>Explicit entity types</li>
+<li>Can query separately</li>
+<li>More control</li>
+<li>More complex configuration</li>
+</ul>
+<p><strong>Owned Types:</strong></p>
+<ul>
+<li>Simpler configuration</li>
+<li>Always loaded together</li>
+<li>No separate DbSet</li>
+<li>Better for value objects</li>
+</ul>
+<h4 id="best-practices">Best Practices</h4>
+<ul>
+<li>Use sparingly</li>
+<li>Consider owned types first</li>
+<li>Document relationships clearly</li>
+<li>Be careful with required/optional</li>
+<li>Consider performance implications</li>
+</ul>
+<p><strong><a href="#table-of-contents">⬆ Back to Top</a></strong></p>
+<hr />
+<h3 id="temporal-tables">Temporal Tables</h3>
+<p>Track historical data changes using SQL Server temporal tables.</p>
+<h4 id="what-are-temporal-tables">What are Temporal Tables?</h4>
+<ul>
+<li>System-versioned tables</li>
+<li>Automatic history tracking</li>
+<li>Query data as it was at any point in time</li>
+<li>Built-in audit trail</li>
+</ul>
+<h4 id="setup-ef-core-6-0">Setup (EF Core 6.0+)</h4>
+<pre><code>protected override void OnModelCreating(ModelBuilder modelBuilder) {
+    modelBuilder.Entity&lt;User&gt;()
+        .ToTable(&quot;Users&quot;, b =&gt; b.IsTemporal());
+}</code></pre>
+<h4 id="custom-configuration">Custom Configuration</h4>
+<pre><code>protected override void OnModelCreating(ModelBuilder modelBuilder) {
+    modelBuilder.Entity&lt;User&gt;()
+        .ToTable(&quot;Users&quot;, b =&gt; b.IsTemporal(temporal =&gt; {
+            temporal.UseHistoryTable(&quot;UsersHistory&quot;);
+            temporal.HasPeriodStart(&quot;ValidFrom&quot;);
+            temporal.HasPeriodEnd(&quot;ValidTo&quot;);
+        }));
+}</code></pre>
+<h4 id="querying-historical-data">Querying Historical Data</h4>
+<h5 id="as-of-point-in-time">As Of (Point in Time)</h5>
+<pre><code>var historicalUsers = context.Users
+    .TemporalAsOf(new DateTime(2023, 1, 1))
+    .ToList();</code></pre>
+<h5 id="from-to-time-range">From To (Time Range)</h5>
+<pre><code>var users = context.Users
+    .TemporalFromTo(
+        new DateTime(2023, 1, 1),
+        new DateTime(2023, 12, 31))
+    .ToList();</code></pre>
+<h5 id="between-excluding-end">Between (Excluding End)</h5>
+<pre><code>var users = context.Users
+    .TemporalBetween(
+        new DateTime(2023, 1, 1),
+        new DateTime(2023, 12, 31))
+    .ToList();</code></pre>
+<h5 id="contained-in-within-period">Contained In (Within Period)</h5>
+<pre><code>var users = context.Users
+    .TemporalContainedIn(
+        new DateTime(2023, 1, 1),
+        new DateTime(2023, 12, 31))
+    .ToList();</code></pre>
+<h5 id="all-history">All History</h5>
+<pre><code>var allHistory = context.Users
+    .TemporalAll()
+    .ToList();</code></pre>
+<h4 id="accessing-period-columns">Accessing Period Columns</h4>
+<pre><code>var users = context.Users
+    .TemporalAll()
+    .Select(u =&gt; new {
+        u.Id,
+        u.Name,
+        ValidFrom = EF.Property&lt;DateTime&gt;(u, &quot;ValidFrom&quot;),
+        ValidTo = EF.Property&lt;DateTime&gt;(u, &quot;ValidTo&quot;)
+    })
+    .ToList();</code></pre>
+<h4 id="tracking-changes-over-time">Tracking Changes Over Time</h4>
+<pre><code>var userHistory = context.Users
+    .TemporalAll()
+    .Where(u =&gt; u.Id == userId)
+    .OrderBy(u =&gt; EF.Property&lt;DateTime&gt;(u, &quot;ValidFrom&quot;))
+    .Select(u =&gt; new {
+        u.Name,
+        u.Email,
+        ValidFrom = EF.Property&lt;DateTime&gt;(u, &quot;ValidFrom&quot;),
+        ValidTo = EF.Property&lt;DateTime&gt;(u, &quot;ValidTo&quot;)
+    })
+    .ToList();</code></pre>
+<h4 id="migrations">Migrations</h4>
+<pre><code>// Migration will create both main and history table
+public partial class AddTemporalTable : Migration {
+    protected override void Up(MigrationBuilder migrationBuilder) {
+        migrationBuilder.CreateTable(
+            name: &quot;Users&quot;,
+            columns: table =&gt; new {
+                Id = table.Column&lt;int&gt;(nullable: false),
+                Name = table.Column&lt;string&gt;(nullable: true),
+                ValidFrom = table.Column&lt;DateTime&gt;(nullable: false)
+                    .Annotation(&quot;SqlServer:IsTemporal&quot;, true)
+                    .Annotation(&quot;SqlServer:TemporalPeriodStartColumnName&quot;, &quot;ValidFrom&quot;),
+                ValidTo = table.Column&lt;DateTime&gt;(nullable: false)
+                    .Annotation(&quot;SqlServer:IsTemporal&quot;, true)
+                    .Annotation(&quot;SqlServer:TemporalPeriodEndColumnName&quot;, &quot;ValidTo&quot;)
+            })
+            .Annotation(&quot;SqlServer:IsTemporal&quot;, true)
+            .Annotation(&quot;SqlServer:TemporalHistoryTableName&quot;, &quot;UsersHistory&quot;);
+    }
+}</code></pre>
+<h4 id="excluding-properties-from-history">Excluding Properties from History</h4>
+<pre><code>protected override void OnModelCreating(ModelBuilder modelBuilder) {
+    modelBuilder.Entity&lt;User&gt;(b =&gt; {
+        b.ToTable(&quot;Users&quot;, tb =&gt; tb.IsTemporal());
+        b.Property(u =&gt; u.LastLoginDate).IsRowVersion(false);
+    });
+}</code></pre>
+<h4 id="disabling-temporal-for-operations">Disabling Temporal for Operations</h4>
+<pre><code>// Temporarily disable temporal
+context.Database.ExecuteSqlRaw(
+    &quot;ALTER TABLE Users SET (SYSTEM_VERSIONING = OFF)&quot;);
+
+// Perform operations
+
+// Re-enable temporal
+context.Database.ExecuteSqlRaw(
+    &quot;ALTER TABLE Users SET (SYSTEM_VERSIONING = ON)&quot;);</code></pre>
+<h4 id="use-cases">Use Cases</h4>
+<ul>
+<li>Audit trail</li>
+<li>Point-in-time reporting</li>
+<li>Compliance requirements</li>
+<li>Data recovery</li>
+<li>Change tracking</li>
+<li>Historical analysis</li>
+</ul>
+<h4 id="benefits">Benefits</h4>
+<ul>
+<li>Automatic tracking</li>
+<li>No application code changes</li>
+<li>Query past states easily</li>
+<li>Built into SQL Server</li>
+<li>Efficient storage</li>
+</ul>
+<h4 id="limitations">Limitations</h4>
+<ul>
+<li>SQL Server 2016+ only</li>
+<li>Cannot disable for specific changes</li>
+<li>Additional storage required</li>
+<li>Query performance consideration</li>
+<li>Not suitable for high-frequency updates</li>
+</ul>
+<h4 id="best-practices">Best Practices</h4>
+<ul>
+<li>Use for audit requirements</li>
+<li>Consider storage implications</li>
+<li>Index appropriately</li>
+<li>Clean up old history periodically</li>
+<li>Document retention policies</li>
+</ul>
+<p><strong><a href="#table-of-contents">⬆ Back to Top</a></strong></p></article>
+        <div class="pager">
+          <a href="../c-oops-concepts-readme/index.html">← C# &amp; OOPS Concepts</a>
+          <a href="../readme/index.html">.NET Interview Prep (C#, ASP.NET Core) →</a>
+        </div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap"><p>.NET Interview Prep is a study series. Open a track, read the notes, then practice the questions aloud.</p></div>
+  </footer>
+  <div id="search-modal" class="search-modal-backdrop" aria-hidden="true">
+    <div class="search-modal-panel">
+      <div class="search-input-wrapper">
+        <input id="search-input" class="search-input" type="text" placeholder="Search notes, tracks, questions…" />
+        <kbd class="search-kbd" id="search-close-btn">ESC</kbd>
+      </div>
+      <div id="search-results" class="search-results-list"></div>
+    </div>
+  </div>
+  <script>window.SITE_SEARCH = [{"title":"Advanced C# Features","track":"Advanced C# Features","text":"# Advanced C# Features ### Table of Contents | No. | Questions | | --- | --------- | | 1 | [Generics & Constraints](#generics--constraints) | | 2 | [LINQ Deep Dive](#linq-deep-dive","url":"../advanced-c-features-readme/index.html"},{"title":"ASP.NET Core Essentials","track":"ASP.NET Core Essentials","text":"# ASP.NET Core Essentials ### Table of Contents | No. | Questions | | --- | --------- | | 1 | [Role of Startup.cs - ConfigureServices vs Configure](#role-of-startupcs---configurese","url":"../asp-net-core-essentials-readme/index.html"},{"title":"C# & OOPS Concepts","track":"C# & OOPS Concepts","text":"# C# & OOPS Concepts ### Table of Contents | No. | Questions | | --- | --------- | | 1 | [IEnumerable vs IQueryable vs List - When to Use Each](#ienumerable-vs-iqueryable-vs-list--","url":"../c-oops-concepts-readme/index.html"},{"title":"Entity Framework Core & LINQ","track":"Entity Framework Core & LINQ","text":"# Entity Framework Core & LINQ ### Table of Contents | No. | Questions | | --- | --------- | | 1 | [Lazy Loading vs Eager Loading](#lazy-loading-vs-eager-loading) | | 2 | [EF Core ","url":"./index.html"},{"title":".NET Interview Prep (C#, ASP.NET Core)","track":"Overview","text":"# .NET Interview Prep (C#, ASP.NET Core) Welcome to the .NET Interview Questions repository. This guide covers C#, OOP in C#, ASP.NET Core, EF Core, and LINQ, with deeper Q&A track","url":"../readme/index.html"}];</script>
+  <script src="../../assets/site.js"></script>
+</body>
+</html>
